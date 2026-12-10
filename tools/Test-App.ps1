@@ -65,6 +65,7 @@ function Reset-Sandbox {
     $script:SelfTestAnswers.Clear()
     $script:AppliedLedger = @{}; $script:AppliedUrls = @(); $script:ExistingMode = 'ask'
     $script:SelfTestExistingAnswers.Clear(); $script:SelfTestExistingDialogs = @()
+    $script:FakeBraveProcessPaths = @(); $script:PortableBrave = $null
 }
 
 function Get-Ticked { return @($script:Items | Where-Object { $_.Kind -eq 'Policy' -and $_.Checked } | ForEach-Object { $_.Id }) }
@@ -106,12 +107,18 @@ Test-Case 'catalog: policy names are unique, types are valid, DWORD values are i
         Assert ($script:PolicyPageOrder -contains $def.Page) "$($def.Name): unknown page $($def.Page)"
     }
 }
-Test-Case 'catalog: no policy that Brave 154 no longer knows is offered' {
+Test-Case 'catalog: no policy that the current Brave no longer knows or honours is offered, and every retired one is cleaned up' {
     $dead = 'WebTorrentDisabled', 'ChromeCleanupEnabled', 'ChromeCleanupReportingEnabled', 'TabOrganizerSettings', 'CloudPrintSubmitEnabled',
             'WelcomePageOnOSUpgradeEnabled', 'ReadingListEnabled', 'MediaRouterEnabled', 'IPFSEnabled', 'SigninAllowed', 'GenAiDefaultSettings',
-            'PromotionalTabsEnabled', 'LensDesktopNTPSearchEnabled', 'LensRegionSearchEnabled', 'LensOverlaySettings'
-    foreach ($d in $dead) { Assert (-not $script:PolicyByName.ContainsKey($d)) "$d must not be in the catalog" }
+            'PromotionalTabsEnabled', 'LensDesktopNTPSearchEnabled', 'LensRegionSearchEnabled', 'LensOverlaySettings',
+            'SafeBrowsingExtendedReportingEnabled', 'HistorySearchSettings', 'AutofillPredictionSettings'
+    foreach ($d in $dead) {
+        Assert (-not $script:PolicyByName.ContainsKey($d)) "$d must not be in the catalog"
+        Assert ($script:LegacyPolicyNames -contains $d) "$d was written by an older version, so Apply and Restore must clean it up"
+    }
+    foreach ($old in $script:RenamedPolicies.Keys) { Assert ($script:PolicyByName.ContainsKey($script:RenamedPolicies[$old])) "$old is renamed to a policy that is not in the catalog" }
     Assert ($script:PolicyByName.ContainsKey('EnableMediaRouter')) 'EnableMediaRouter (the real Cast policy) is missing'
+    Assert ($script:PolicyByName.ContainsKey('AutofillGenAiSettings')) 'AutofillGenAiSettings (the successor of AutofillPredictionSettings) is missing'
     Assert ($script:PolicyByName['BatterySaverModeAvailability'].Value -eq 1) 'BatterySaverModeAvailability must be 1 (2 is deprecated)'
 }
 Test-Case 'catalog: every policy the app writes is known to the Brave it was checked against (snapshot of its policy table)' {
@@ -256,7 +263,7 @@ Test-Case 'registry: Verify reports foreign policies and Restore keeps them unle
 Test-Case 'registry: values older versions wrote for policies Brave no longer has are cleared by Apply and Restore and are not called foreign' {
     Reset-Sandbox
     New-Item -Path $script:PolicyKeyPath -Force | Out-Null
-    $leftovers = 'WebTorrentDisabled', 'SigninAllowed', 'MediaRouterEnabled', 'LensOverlaySettings'
+    $leftovers = 'WebTorrentDisabled', 'SigninAllowed', 'MediaRouterEnabled', 'LensOverlaySettings', 'HistorySearchSettings'
     foreach ($n in $leftovers) { New-ItemProperty -LiteralPath $script:PolicyKeyPath -Name $n -Value 1 -PropertyType DWord | Out-Null }
     New-ItemProperty -LiteralPath $script:PolicyKeyPath -Name 'SomeCompanyPolicy' -Value 1 -PropertyType DWord | Out-Null
     $foreign = Get-ForeignPolicyValues
@@ -264,13 +271,38 @@ Test-Case 'registry: values older versions wrote for policies Brave no longer ha
     Assert ($foreign.Values -contains 'SomeCompanyPolicy') 'a genuinely foreign value was not reported'
     $ops = @(Get-RegistryOps -Desired (Get-DesiredPolicyMap) -Snapshot (Read-PolicySnapshot -Path $script:PolicyKeyPath))
     foreach ($n in $leftovers) { Assert (@($ops | Where-Object { $_.Action -eq 'Clear' -and $_.Name -eq $n }).Count -eq 1) "Apply would not clear $n" }
-    Assert ((New-VerifyReport) -match 'Leftovers from older versions of this tool: 4') 'the Verify report does not mention the leftovers'
+    Assert ((New-VerifyReport) -match 'Leftovers from older versions of this tool: 5') 'the Verify report does not mention the leftovers'
     Assert ((New-ApplyPlanReport (New-ApplyPlan)) -match 'CLEAR\s+SigninAllowed .*leftover from an older version') 'the Preview report does not explain the leftover'
     $fail = @(Invoke-FullRestore -RemoveForeign $false)
     Assert ($fail.Count -eq 0) "restore failures: $($fail -join '; ')"
     $left = @((Read-PolicySnapshot -Path $script:PolicyKeyPath).Values.Keys)
     Assert ($left -contains 'SomeCompanyPolicy') 'restore removed the foreign value'
     foreach ($n in $leftovers) { Assert ($left -notcontains $n) "$n was left behind by restore" }
+}
+Test-Case 'registry: a replaced policy moves to its successor, but a value somebody else set is left alone' {
+    Reset-Sandbox
+    New-Item -Path $script:PolicyKeyPath -Force | Out-Null
+    New-ItemProperty -LiteralPath $script:PolicyKeyPath -Name 'AutofillPredictionSettings' -Value 2 -PropertyType DWord | Out-Null
+    $script:ChkBackup.Checked = $false
+    Invoke-LoadCurrentState
+    Assert ((Get-BfoItem 'Policy' 'AutofillGenAiSettings').Checked) 'the successor of a value this tool wrote did not start ticked'
+    $r = Invoke-ApplyNow
+    Assert ($r.Failures.Count -eq 0) "failures: $($r.Failures -join '; ')"
+    $values = (Read-PolicySnapshot -Path $script:PolicyKeyPath).Values
+    Assert (($values['AutofillGenAiSettings'] -eq 2) -and -not $values.ContainsKey('AutofillPredictionSettings')) 'the setting was not moved to its successor'
+    Reset-Sandbox
+    New-Item -Path $script:PolicyKeyPath -Force | Out-Null
+    New-ItemProperty -LiteralPath $script:PolicyKeyPath -Name 'AutofillPredictionSettings' -Value 1 -PropertyType DWord | Out-Null
+    Invoke-LoadCurrentState
+    Assert (-not (Get-BfoItem 'Policy' 'AutofillGenAiSettings').Checked) 'a value somebody else set must not tick the successor'
+    Assert ((Get-ForeignPolicyValues).Values -contains 'AutofillPredictionSettings') 'a value somebody else set must count as foreign'
+    $ops = @(Get-RegistryOps -Desired (Get-DesiredPolicyMap) -Snapshot (Read-PolicySnapshot -Path $script:PolicyKeyPath))
+    Assert (@($ops | Where-Object { $_.Name -eq 'AutofillPredictionSettings' -and $_.Action -eq 'Clear' }).Count -eq 0) 'Apply would clear a value somebody else set'
+    Assert ((New-VerifyReport) -notmatch 'Leftovers from older versions') 'Verify calls a value somebody else set a leftover'
+    $fail = @(Invoke-FullRestore -RemoveForeign $false)
+    Assert ($fail.Count -eq 0) "restore failures: $($fail -join '; ')"
+    Assert ((Read-PolicySnapshot -Path $script:PolicyKeyPath).Values.ContainsKey('AutofillPredictionSettings')) 'Restore removed a value somebody else set'
+    Reset-Sandbox
 }
 Test-Case 'registry: a known policy that someone else set to a different value is left alone by Apply and Restore, and shows as Set elsewhere' {
     Reset-Sandbox
@@ -503,11 +535,12 @@ Test-Case 'config: export then import restores every tick, choice and override' 
 }
 Test-Case 'config: files from earlier versions still import (English labels, old task names, unknown policies)' {
     Reset-Sandbox
-    $old = '{ "schemaVersion": 2, "policies": { "BraveRewardsDisabled": true, "WebTorrentDisabled": true }, "tasks": { "BraveSoftwareUpdateTaskMachineCore": true },
+    $old = '{ "schemaVersion": 2, "policies": { "BraveRewardsDisabled": true, "WebTorrentDisabled": true, "AutofillPredictionSettings": true }, "tasks": { "BraveSoftwareUpdateTaskMachineCore": true },
               "hosts": { "Brave P3A telemetry": true }, "search": { "enabled": true, "engine": "Google" }, "startup": { "enabled": true, "mode": "Restore my last session" } }'
     $unknown = Import-ConfigObject ($old | ConvertFrom-Json)
     Assert ((Get-BfoItem 'Policy' 'BraveRewardsDisabled').Checked) 'known policy not imported'
-    Assert ($unknown -ge 1) 'the removed policy should be counted as unknown, not crash'
+    Assert ((Get-BfoItem 'Policy' 'AutofillGenAiSettings').Checked) 'a renamed policy did not tick its successor'
+    Assert ($unknown -eq 1) "only the removed policy should be counted as unknown, got $unknown"
     Assert ((Get-BfoItem 'Task' 'core').Checked) 'legacy task name not mapped'
     Assert ((Get-BfoItem 'Host' 'p3a').Checked) 'legacy hosts label not mapped'
     Assert ($script:Overrides.Search.EngineId -eq 'google' -and $script:Overrides.Startup.ModeId -eq 'restoreSession') 'legacy override labels not mapped'
@@ -574,6 +607,13 @@ Test-Case 'hosts: UTF-16 files and read-only files are handled' {
     Set-HostsManagedDomains -Domains @('example.test')
     Assert ((Get-Item -LiteralPath $script:HostsFile).IsReadOnly) 'the read-only attribute was not restored'
     Set-ItemProperty -LiteralPath $script:HostsFile -Name IsReadOnly -Value $false
+    # A drive with indexing turned off marks every file NotContentIndexed, which Set-ItemProperty cannot set back.
+    $flags = [System.IO.FileAttributes]::ReadOnly -bor [System.IO.FileAttributes]::NotContentIndexed -bor [System.IO.FileAttributes]::Archive
+    [System.IO.File]::SetAttributes($script:HostsFile, $flags)
+    Set-HostsManagedDomains -Domains @('example.test', 'example2.test')
+    Assert (@(Get-HostsManagedDomains) -contains 'example2.test') 'a read-only file that is also NotContentIndexed was not updated'
+    Assert ([System.IO.File]::GetAttributes($script:HostsFile) -eq $flags) 'the original attributes were not put back exactly'
+    [System.IO.File]::SetAttributes($script:HostsFile, [System.IO.FileAttributes]::Normal)
 }
 Test-Case 'hosts: a damaged block (START without END, END without START, START twice) is refused and the file is left untouched' {
     Reset-Sandbox
@@ -689,6 +729,46 @@ Test-Case 'updater: Restore turns the services older versions could have disable
     [void](Invoke-FullRestore -RemoveForeign $false)
     Assert (($script:FakeServices | Where-Object Name -eq 'BraveElevationService').StartType -eq 'Manual') 'BraveElevationService stayed disabled'
     Assert (-not ($script:UpdaterServiceDefs | Where-Object Name -eq 'BraveElevationService')) 'BraveElevationService must not be offered as a checkbox'
+}
+Test-Case 'updater: with no updater on the PC, the page says why an update notice can still appear (issue #24)' {
+    Reset-Sandbox
+    Load-UpdaterState -Refresh
+    Assert (Test-NoUpdaterFound) 'no task and no service exist, so no updater was found'
+    Assert ($script:UpdaterNote -and -not [string]::IsNullOrWhiteSpace($script:UpdaterNote.Controls[0].Text)) 'the updater page has no explanation note'
+    Assert ($script:LogBox.Text -match [regex]::Escape((T 'log.updater.none'))) 'the scan did not log that no updater exists'
+    Toggle-Item (Get-BfoItem 'Task' 'core')
+    Assert (-not (Get-BfoItem 'Task' 'core').Checked) 'a row for a missing updater item must not tick'
+    Assert ($script:LogBox.Text -match [regex]::Escape((T 'log.updater.missing'))) 'clicking a missing updater row did not explain itself'
+    $script:FakeTasks = @([pscustomobject]@{ Name = 'BraveSoftwareUpdateTaskMachineUA{1}'; State = 'Ready'; Task = $null })
+    Load-UpdaterState -Refresh
+    Assert (-not (Test-NoUpdaterFound)) 'one updater task exists, so the updater was found'
+    Reset-Sandbox
+}
+Test-Case 'brave: a running portable (ZIP) copy is found, never mistaken for an installed one, and named in reports' {
+    Reset-Sandbox
+    $installed = @($script:BraveInstalls.Keys | ForEach-Object { Get-BraveExecutable -Channel $_ } | Where-Object { $_ })
+    $zip = 'D:\Portable\brave-v1.101.63-win32-x64\brave.exe'
+    $script:FakeBraveProcessPaths = @($installed) + @($zip, $zip)
+    Assert ((Get-PortableBraveExecutable -Refresh) -eq $zip) 'the running portable copy was not found'
+    Assert ((New-VerifyReport) -match [regex]::Escape("Portable copy running (no updater; updated by replacing it): $zip")) 'Verify does not name the portable copy'
+    $info = Get-BraveInfo (Get-PrimaryChannel)
+    if ($installed.Count -eq 0) {
+        Assert ($info.Found -and $info.Scope -eq 'portable' -and $info.Exe -eq $zip) 'with nothing installed, the portable copy is the Brave this PC uses'
+    } else {
+        Assert ($info.Scope -in 'machine', 'user') 'an installed Brave must win over a portable copy'
+    }
+    $script:FakeBraveProcessPaths = @($installed)
+    Assert (-not (Get-PortableBraveExecutable -Refresh)) 'an installed Brave that is running was reported as portable'
+    # The path can be launched from this elevated window, so only a file signed by Brave Software is ever trusted.
+    $unsigned = Join-Path $script:TestOut 'brave.exe'
+    [System.IO.File]::WriteAllBytes($unsigned, [byte[]](0x4D, 0x5A, 0, 0))
+    Assert (-not (Test-BraveSignedFile -Path $unsigned)) 'an unsigned file named brave.exe was trusted'
+    Assert (-not (Test-BraveSignedFile -Path (Join-Path $PSHOME 'powershell.exe'))) 'a file signed by someone other than Brave Software was trusted'
+    Assert (-not (Test-BraveSignedFile -Path 'Z:\does\not\exist\brave.exe')) 'a missing file was trusted'
+    Remove-Item -LiteralPath $unsigned -Force
+    if ($installed.Count -gt 0) { Assert (Test-BraveSignedFile -Path $installed[0]) "the installed, Brave-signed $($installed[0]) was not recognised" }
+    Reset-Sandbox
+    Assert (-not (Get-PortableBraveExecutable -Refresh)) 'no running Brave must mean no portable copy'
 }
 Test-Case 'updater: turning updates off asks first, and the answer is respected' {
     Reset-Sandbox

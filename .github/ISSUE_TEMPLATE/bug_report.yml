@@ -33,7 +33,7 @@ body:
     attributes:
       label: Brave version
       description: Open `brave://version` in Brave and copy the first line.
-      placeholder: "Brave 154.1.96.59 (Chromium 154.0.8037.58)"
+      placeholder: "Brave 159.1.101.63 (Chromium 159.0.8154.59)"
     validations:
       required: true
   - type: input

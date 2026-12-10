@@ -32,7 +32,7 @@ It is a free, local take on the idea behind Brave's paid *Origin* edition, inspi
 
 ![Brave Free Origin](images/screenshot.png)
 
-> **Checked against Brave 154.1.96.59 (Chromium 154) on 2026-09-29.** Brave adds, renames and retires policies over time, so on a newer Brave a few rows may differ (Brave ignores a policy it does not know, so nothing breaks). Everything the tool writes is reversible. [Details](#compatibility-and-versions).
+> **Checked against Brave 159.1.101.63 (Chromium 159) on 2026-12-10.** Brave adds, renames and retires policies over time, so on a newer Brave a few rows may differ (Brave ignores a policy it does not know, so nothing breaks). Everything the tool writes is reversible. [Details](#compatibility-and-versions).
 >
 > Not affiliated with Brave Software. "Brave" is a trademark of Brave Software, Inc.
 
@@ -116,11 +116,11 @@ For example, with these three values set by an organization:
 | **Recommended** | Quick Debloat plus telemetry off, Chromium's AI and promo features off, and Brave's protections locked on. Passwords, autofill, sync, updates and session restore are left alone. | Low | 42 |
 | **Origin Mode** | The 16 switches Brave's own Origin code manages: no Leo, Rewards, Wallet, VPN, News, Talk, Tor, Wayback Machine, Playlist, Speedreader, Email Aliases, Web Discovery, local AI, usage analytics or PSST, with Shields kept strong. | Low | 16 |
 | **Privacy + Boost** | Origin Mode and Recommended together, plus Memory Saver, Battery Saver, no background running, no Cast, no Live Caption download. | Medium | 54 |
-| **Max Performance** | Privacy + Boost, plus a blank New Tab and home page, a fresh start on every launch (no session restore) and a smaller disk cache. | Medium | 61 |
+| **Max Performance** | Privacy + Boost, plus a blank New Tab and home page, a fresh start on every launch (no session restore) and a smaller disk cache. | Medium | 62 |
 | **Max Privacy** | Recommended plus strict privacy: no sign-in, sync or imports, no autofill or password prompts, HTTPS only, site data forgotten when a tab closes, site permissions blocked. Expect signed-out sites and extra clicks. | High | 73 |
 | **Stock / None** | Unticks everything. Press Apply to return to stock Brave. | None | 0 |
 
-Presets only tick boxes. They never touch the updater switches or your search engine / New Tab / startup choices, and you can adjust any row afterwards. *Origin Mode* uses the same 16 policies that `browser/brave_origin/brave_origin_service_factory.cc` lists in brave-core 1.96.59; being policy-only, it cannot remove the code of those features the way Brave's separate paid Origin build does. The full list of every setting, what it writes and which preset ticks it is in [docs/POLICIES.md](docs/POLICIES.md).
+Presets only tick boxes. They never touch the updater switches or your search engine / New Tab / startup choices, and you can adjust any row afterwards. *Origin Mode* uses the same 16 policies that `browser/brave_origin/brave_origin_service_factory.cc` lists in brave-core 1.101.63; being policy-only, it cannot remove the code of those features the way Brave's separate paid Origin build does. The full list of every setting, what it writes and which preset ticks it is in [docs/POLICIES.md](docs/POLICIES.md).
 
 ---
 
@@ -145,7 +145,7 @@ Translations other than English were machine-assisted and are marked *unreviewed
 
 ## Compatibility and versions
 
-- **Verified against Brave 154.1.96.59 (Chromium 154) on 2026-09-29.** Each policy in the list is compiled into that build.
+- **Verified against Brave 159.1.101.63 (Chromium 159) on 2026-12-10.** Each policy in the list is compiled into that build.
 - **Newer Brave:** policies are added, renamed and retired over time. A policy Brave no longer knows is ignored, so nothing breaks, but a row may stop doing anything or a newer option may be missing. The app shows a note when your Brave is newer than the list.
 - **Older Brave:** rows for features your version does not have yet are simply ignored.
 - **Channels:** Stable, Beta, Nightly and Dev all read the same policy key (`HKLM\SOFTWARE\Policies\BraveSoftware\Brave`), so one Apply covers them all.
@@ -222,13 +222,19 @@ This tool is Windows-only. A separate, unofficial companion project applies the 
 Fully close Brave (also from the system tray) and reopen it. Then open `brave://policy`: if the policy shows *Status: OK* the registry is right and any leftover UI is a Brave-side quirk. The **Verify** report (Tools menu) can be copied or saved for a bug report.
 </details>
 
+<details>
+<summary><strong>I run Brave from the ZIP (portable) and it keeps showing an update notice.</strong></summary>
+
+A portable copy of Brave has no updater, so the **Updater** page has nothing to switch off (it says so), and clicking Brave's update button and restarting does not install anything. The notice usually means a newer Brave is out: close Brave, download the new ZIP from [Brave's releases](https://github.com/brave/brave-browser/releases) and replace the old program folder. Your profile is not in that folder unless you put it there (by default it is in `%LOCALAPPDATA%\BraveSoftware\Brave-Browser\User Data`). The policies keep working, because a portable copy reads the same policy key as an installed one. While it is running, BFO shows the portable copy in the header and in the **Verify** report.
+</details>
+
 ---
 
 ## Advanced pages
 
 Under **Advanced** in the sidebar. None of these are touched by presets.
 
-- **Updater tasks and services.** Stops Brave from checking for updates on its own. Only for people who update Brave by hand: without updates you miss security fixes. The app asks before doing it and Restore stock re-enables everything.
+- **Updater tasks and services.** Stops Brave from checking for updates on its own. Only for people who update Brave by hand: without updates you miss security fixes. The app asks before doing it and Restore stock re-enables everything. A portable (ZIP) copy of Brave has no updater, so for it this page has nothing to switch off.
 - **Hosts blocklist.** A second line of defence: blocks Brave's telemetry domains at the Windows level, in a marked block of the `hosts` file (your own entries are preserved byte for byte, and a backup is saved first). The `hosts` file matches exact names only. Component-update servers are listed but never pre-ticked, because blocking them silently freezes ad-block list updates.
 - **Search engine and startup.** Optional overrides for your default search engine, New Tab page and what opens on startup. They win over the matching rows on other pages. If one of them would replace a value your organization or another tool set, Apply asks first.
 - **Scriptlets (expert).** Lists Brave's built-in ad-block scriptlet rules and lets you disable individual ones. Separate from the policy system, off by default, with per-file backups. Disabling scriptlets is not the same as disabling ad blocking: they are only the injected-rule layer used for site fixes and cookie-banner workarounds.
