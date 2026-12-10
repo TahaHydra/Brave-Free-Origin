@@ -20,7 +20,7 @@ body:
     id: brave-version
     attributes:
       label: Brave version you checked it on
-      placeholder: "Brave 154.1.96.59"
+      placeholder: "Brave 159.1.101.63"
     validations:
       required: false
   - type: textarea

@@ -4,6 +4,28 @@ All notable changes to Brave Free Origin. Newest first. Every release is checked
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow the app's own numbering.
 
+## [2.0.3] - 2026-12-10
+
+The policy list is re-checked against **Brave 159.1.101.63 (Chromium 159) on 2026-12-10**, and BFO now understands a portable (ZIP) copy of Brave ([#24](https://github.com/TahaHydra/Brave-Free-Origin/issues/24)).
+
+### Fixed
+- **Portable Brave (#24).** A copy of Brave unpacked from the ZIP on Brave's release page has no updater and is not registered with Windows, so BFO did not see it at all and the updater page only said "not installed, nothing to change". BFO now finds a portable copy while it runs: when no installed Brave exists the header names it (*portable copy, updated by hand*) and *View in Brave* / *Check for updates now* open it; when both exist, the header tooltip, the Verify report and the log mention the portable copy. Because BFO runs as administrator and may start that file, a running `brave.exe` is only trusted when it runs in your own Windows session and is signed by Brave Software, Inc.; anything else is ignored and logged. When no updater exists, the updater page explains that Brave can still show an update notice, that restarting does not install anything, and how to update by replacing the copy.
+- **Three rows that no longer did anything are retired.** `SafeBrowsingExtendedReportingEnabled` has had no effect since Chromium 145, Chromium 157 removed AI history search (`HistorySearchSettings`), and `AutofillPredictionSettings` was replaced by `AutofillGenAiSettings`. Values older versions wrote for them are cleaned up by Apply and Restore stock, like the other leftovers. `AutofillPredictionSettings` is still honoured by Brave, so it counts as BFO's only while it holds the value BFO wrote; then *Turn off AI-enhanced autofill* starts ticked and the next Apply moves the setting to `AutofillGenAiSettings`. A value set by someone else is left alone.
+- **A read-only hosts file can be updated again on PCs where drive indexing is turned off.** Windows then marks every file *not content indexed*, a flag PowerShell's `Set-ItemProperty` refuses to write back, so clearing the read-only flag failed and the hosts block could not be applied. The flags are now changed through .NET and put back exactly.
+- The startup log no longer prints `not found ( install)` when no Brave is found.
+
+### Added
+- **Turn off AI-enhanced autofill** now uses `AutofillGenAiSettings`, which also blocks "Find and Fill with Gemini". A saved configuration that ticked the old row ticks the new one on import.
+- **Turn off AI virtual try-on** (`TryOnYouSettings`), with the other Google AI rows (Recommended and up).
+- **Always freeze background tabs** (`BackgroundTabFreezingEnabled`, Max Performance only). Already Brave's default; ticking stops it being turned off.
+- **Hide extension rating prompts** (`ExtensionReviewPromptsEnabled`, Recommended and up).
+
+### Changed
+- 102 policies (was 101), every one compiled into Brave 159.1.101.63. Origin Mode is unchanged: brave-core 1.101.63 manages the same 16 policies. All hosts-blocklist domains are still in Brave 1.101.63.
+- *Turn off Brave's on-device AI* names the feature as Brave now shows it (semantic history search).
+- `AutofillAddressEnabled` and `AutofillCreditCardEnabled` are deprecated upstream (Chromium 156, successor `AutofillSettings`) but still honoured by Brave 1.101; they stay for now.
+- All seven languages cover the new and changed text.
+
 ## [2.0.2] - 2026-09-30
 
 Critical policy-state fix: unticking a policy that was loaded from the PC now really requests its removal, while unrelated external policies still remain untouched.

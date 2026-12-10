@@ -40,10 +40,10 @@ param(
 #region Bootstrap -------------------------------------------------------------
 $ErrorActionPreference = 'Stop'
 
-$script:AppVersion       = '2.0.2'
-$script:CatalogBrave     = '154.1.96.59'   # Brave build the policy catalog was verified against
-$script:CatalogBraveMajor = 154
-$script:CatalogDate      = '2026-09-29'
+$script:AppVersion       = '2.0.3'
+$script:CatalogBrave     = '159.1.101.63'  # Brave build the policy catalog was verified against
+$script:CatalogBraveMajor = 159
+$script:CatalogDate      = '2026-12-10'
 $script:SelfTestMode     = -not [string]::IsNullOrWhiteSpace($SelfTest)
 $script:ProjectUrl       = 'https://github.com/TahaHydra/Brave-Free-Origin'
 
@@ -651,6 +651,7 @@ Add-Strings @{
     'header.help'             = 'How this works, what each status means, and how to undo'
     'header.language'         = 'Language:'
     'header.scope.machine'    = 'installed for all users'
+    'header.scope.portable'   = 'portable copy, updated by hand'
     'header.scope.user'       = 'installed for this user'
     'header.subtitle'         = 'Turn off the extras you do not want in Brave. Every change is reversible.'
     'header.unreviewedLocale' = 'community translation, unreviewed'
@@ -815,7 +816,8 @@ Add-Strings @{
 
 # ---- Updater page ---------------------------------------------------------------------
 Add-Strings @{
-    'log.updater.missing'              = 'That updater item is not installed on this PC, so there is nothing to change.'
+    'log.updater.missing'              = 'That updater item is not on this PC, so there is nothing to switch off.'
+    'log.updater.none'                 = 'No part of Brave''s updater was found on this PC (a portable copy, or one installed without its updater).'
     'log.updater.reading'              = 'Reading updater tasks and services...'
     'service.brave.description'                 = 'The main background service of Brave''s updater.'
     'service.brave.title'                       = 'Brave Update Service'
@@ -826,6 +828,7 @@ Add-Strings @{
     'task.ua.description'                       = 'The scheduled task that actually checks for and downloads new Brave versions.'
     'task.ua.title'                             = 'Stop the updater''s version check'
     'updater.checkNow'                          = 'Check for updates now'
+    'updater.noUpdater'                         = 'No Brave updater was found on this PC, so there is nothing to switch off here. A portable copy of Brave (from the ZIP package) or one installed without its updater cannot update itself: it may still show an "Update" notice, but restarting it does not install anything. To update it, download the new version from brave.com or Brave''s release page and replace the old copy.'
     'updater.rescan'                            = 'Re-scan'
     'updater.warning'                           = 'Turning these off stops Brave from updating itself, so it will no longer get security fixes unless you update it by hand (Brave menu > About Brave). Only do this if you know why. Presets never touch this page.'
 }
@@ -1048,8 +1051,6 @@ Add-Strings @{
     'policy.PromotionsEnabled.title'          = 'Hide promo and welcome tabs'
     'policy.SafeBrowsingDeepScanningEnabled.description' = 'Stops suspicious downloads from being uploaded to Google for a malware scan. Brave already has this off; ticking locks it.'
     'policy.SafeBrowsingDeepScanningEnabled.title' = 'Block download deep-scan uploads'
-    'policy.SafeBrowsingExtendedReportingEnabled.description' = 'Stops sending system information and page content to Google when a threat is detected. Brave already has this off; ticking locks it.'
-    'policy.SafeBrowsingExtendedReportingEnabled.title' = 'Never send extra Safe Browsing reports'
     'policy.SafeBrowsingProtectionLevel.description' = 'Keeps Safe Browsing (dangerous-site and download warnings) on Standard and blocks "Enhanced" (shares more data with Google) and "Off".'
     'policy.SafeBrowsingProtectionLevel.title' = 'Keep Safe Browsing on Standard'
     'policy.SafeBrowsingSurveysEnabled.description' = 'Prevents Safe Browsing satisfaction surveys from appearing.'
@@ -1060,9 +1061,9 @@ Add-Strings @{
 Add-Strings @{
     'policy.AIModeSettings.description'       = 'Blocks Google''s AI Mode shortcuts in the address bar and New Tab search box. Only relevant when Google is your search engine.'
     'policy.AIModeSettings.title'             = 'Turn off Google AI Mode shortcuts'
-    'policy.AutofillPredictionSettings.description' = 'Stops Chromium from using generative AI to understand forms and fill more fields.'
-    'policy.AutofillPredictionSettings.title' = 'Turn off AI-enhanced autofill'
-    'policy.BraveLocalAIEnabled.description'  = 'Hides Brave''s on-device AI features (such as history embeddings) and stops the AI model component from being installed.'
+    'policy.AutofillGenAiSettings.description' = 'Stops autofill from sending the layout of web forms to a Google AI model to fill more fields, and blocks "Find and Fill with Gemini". It replaces the older AI autofill policy.'
+    'policy.AutofillGenAiSettings.title'      = 'Turn off AI-enhanced autofill'
+    'policy.BraveLocalAIEnabled.description'  = 'Hides Brave''s on-device AI features (such as semantic history search) and stops the AI model component from being installed.'
     'policy.BraveLocalAIEnabled.title'        = 'Turn off Brave''s on-device AI'
     'policy.CreateThemesSettings.description' = 'Blocks the feature that generates custom themes and wallpapers with AI.'
     'policy.CreateThemesSettings.title'       = 'Turn off AI-generated themes'
@@ -1074,14 +1075,14 @@ Add-Strings @{
     'policy.GeminiSettings.title'             = 'Turn off Gemini integration'
     'policy.HelpMeWriteSettings.description'  = 'Blocks "Help me write", Google''s AI writing helper for text boxes on the web.'
     'policy.HelpMeWriteSettings.title'        = 'Turn off "Help me write"'
-    'policy.HistorySearchSettings.description' = 'Blocks Google''s AI history search, which answers questions using the content of pages in your history.'
-    'policy.HistorySearchSettings.title'      = 'Turn off AI history search'
     'policy.SearchContentSharingSettings.description' = 'Stops the browser from sharing page or file content with Google AI Mode and Lens. This one policy replaces the older Lens policies.'
     'policy.SearchContentSharingSettings.title' = 'Stop sharing page content with Google AI'
     'policy.TabCompareSettings.description'   = 'Blocks the AI tool that compares information across your open tabs.'
     'policy.TabCompareSettings.title'         = 'Turn off AI tab comparison'
     'policy.ThirdPartyAiChatSettings.description' = 'Blocks AI chat shortcuts from third-party search engines in the address bar and New Tab search box.'
     'policy.ThirdPartyAiChatSettings.title'   = 'Turn off third-party AI chat shortcuts'
+    'policy.TryOnYouSettings.description'     = 'Blocks "Try on You", Google''s AI feature for virtually trying on clothes you find on shopping sites.'
+    'policy.TryOnYouSettings.title'           = 'Turn off AI virtual try-on'
 }
 
 # -- Sign-in, sync and import
@@ -1120,6 +1121,8 @@ Add-Strings @{
 
 # -- Performance and startup
 Add-Strings @{
+    'policy.BackgroundTabFreezingEnabled.description' = 'Pauses scripts and timers in tabs left unused in the background, to save CPU and battery; they resume at once when you return. Tabs playing sound, in a call or sharing your screen keep running, but a silent web app (a timer, a chat) can fall behind until you open its tab.'
+    'policy.BackgroundTabFreezingEnabled.title' = 'Always freeze background tabs'
     'policy.BatterySaverModeAvailability.description' = 'Reduces animations and background work when a laptop is unplugged and the battery is low. Users cannot turn Battery Saver off.'
     'policy.BatterySaverModeAvailability.title' = 'Use Battery Saver on low battery'
     'policy.BrowserLabsEnabled.description'   = 'Hides the Labs (experiments) button from the toolbar. Brave already does not show it; ticking locks it.'
@@ -1154,6 +1157,8 @@ Add-Strings @{
     'policy.AutoplayAllowed.title'            = 'Block media autoplay'
     'policy.BookmarkBarEnabled.description'   = 'Hides the bookmarks bar under the address bar, and it cannot be shown again in Settings.'
     'policy.BookmarkBarEnabled.title'         = 'Hide the bookmarks bar'
+    'policy.ExtensionReviewPromptsEnabled.description' = 'Removes the "Rate it" links and review prompts for installed extensions from the toolbar, menus and the extensions page.'
+    'policy.ExtensionReviewPromptsEnabled.title' = 'Hide extension rating prompts'
     'policy.LiveCaptionEnabled.description'   = 'Turns off Live Caption, which creates on-device captions for audio and video and needs a speech-model download. Deaf and hard-of-hearing users lose automatic captions.'
     'policy.LiveCaptionEnabled.title'         = 'Turn off Live Caption'
     'policy.PromptForDownloadLocation.description' = 'Downloads start at once into your Downloads folder instead of asking where to save each file. Unwanted downloads are less obvious.'
@@ -1289,6 +1294,8 @@ Add-Strings @{
     'help.what.title'     = 'What this app does'
     'header.alsoInstalled' = 'Also installed: {0}'
     'header.policiesShared' = 'Policies apply to every Brave channel on this PC (Stable, Beta, Nightly and Dev share one policy location).'
+    'header.portablePath'  = 'Running from {0}. A portable copy has no updater: replace it with the newer ZIP to update it.'
+    'header.portableToo'   = 'A portable copy is also running, from {0}. The policies apply to it too, but it is not updated along with the installed Brave.'
 }
 
 # ---- Result and follow-up dialogs ---------------------------------------------
@@ -1369,7 +1376,7 @@ Add-Strings @{
 
 
 #region Catalog data ----------------------------------------------------------
-# Verified against Brave 154.1.96.59 (Chromium 154.0.8037.58, brave-core 1.96.x):
+# Verified against Brave 159.1.101.63 (Chromium 159.0.8154.59, brave-core 1.101.x):
 # every policy below is compiled into that build's policy table. Human-readable
 # text lives in the string catalog under 'policy.<Name>.title' / '.description',
 # keyed on the registry value name, which is never translated.
@@ -1432,6 +1439,8 @@ $script:PolicyTable = @(
     # -- Passwords and autofill --------------------------------------------------------
     'autofillPasswords|PasswordManagerEnabled|DWORD|0|Off|medium|0|P'
     'autofillPasswords|PasswordLeakDetectionEnabled|DWORD|0|Off|safe|1|RBXP'
+    # The two below are deprecated since Chromium 156 in favour of AutofillSettings (a JSON list of site patterns and
+    # blocked data types). Chromium 159 still honours them; move both rows to AutofillSettings once Brave drops them.
     'autofillPasswords|AutofillAddressEnabled|DWORD|0|Off|low|0|P'
     'autofillPasswords|AutofillCreditCardEnabled|DWORD|0|Off|low|0|P'
     'autofillPasswords|PaymentMethodQueryEnabled|DWORD|0|Off|low|0|P'
@@ -1443,7 +1452,6 @@ $script:PolicyTable = @(
     'searchSuggestions|AlternateErrorPagesEnabled|DWORD|0|Off|safe|1|RBXP'
     # -- Safety and prompts ---------------------------------------------------------------
     'safetyUpdates|SafeBrowsingProtectionLevel|DWORD|1|Set|low|1|P'
-    'safetyUpdates|SafeBrowsingExtendedReportingEnabled|DWORD|0|Off|safe|1|RBXP'
     'safetyUpdates|SafeBrowsingDeepScanningEnabled|DWORD|0|Off|safe|1|RBXP'
     'safetyUpdates|SafeBrowsingSurveysEnabled|DWORD|0|Off|safe|1|RBXP'
     'safetyUpdates|DefaultBrowserSettingEnabled|DWORD|0|Off|safe|0|RBXP'
@@ -1454,7 +1462,6 @@ $script:PolicyTable = @(
     'aiGenAi|BraveLocalAIEnabled|DWORD|0|Off|low|0|ORBXP'
     'aiGenAi|HelpMeWriteSettings|DWORD|2|Off|safe|1|RBXP'
     'aiGenAi|CreateThemesSettings|DWORD|2|Off|safe|1|RBXP'
-    'aiGenAi|HistorySearchSettings|DWORD|2|Off|safe|1|RBXP'
     'aiGenAi|DevToolsGenAiSettings|DWORD|2|Off|low|1|RBXP'
     'aiGenAi|GeminiSettings|DWORD|1|Off|safe|1|RBXP'
     'aiGenAi|AIModeSettings|DWORD|1|Off|safe|1|RBXP'
@@ -1462,7 +1469,8 @@ $script:PolicyTable = @(
     'aiGenAi|SearchContentSharingSettings|DWORD|1|Off|safe|1|RBXP'
     'aiGenAi|GenAILocalFoundationalModelSettings|DWORD|1|Off|safe|1|RBXP'
     'aiGenAi|TabCompareSettings|DWORD|2|Off|safe|1|RBXP'
-    'aiGenAi|AutofillPredictionSettings|DWORD|2|Off|safe|1|RBXP'
+    'aiGenAi|AutofillGenAiSettings|DWORD|2|Off|safe|1|RBXP'
+    'aiGenAi|TryOnYouSettings|DWORD|2|Off|safe|1|RBXP'
     # -- Sign-in, sync and import ---------------------------------------------------------
     'signinImport|BrowserSignin|DWORD|0|Off|safe|1|P'
     'signinImport|SyncDisabled|DWORD|1|Off|medium|0|P'
@@ -1482,6 +1490,7 @@ $script:PolicyTable = @(
     # -- Performance and startup -----------------------------------------------------------
     'performanceStartup|HighEfficiencyModeEnabled|DWORD|1|On|low|0|BX'
     'performanceStartup|BatterySaverModeAvailability|DWORD|1|On|low|0|BX'
+    'performanceStartup|BackgroundTabFreezingEnabled|DWORD|1|On|low|1|X'
     'performanceStartup|HardwareAccelerationModeEnabled|DWORD|1|Set|low|1|-'
     'performanceStartup|DiskCacheSize|DWORD|262144000|Set|low|0|X'
     'performanceStartup|RestoreOnStartup|DWORD|5|Set|medium|0|X'
@@ -1497,6 +1506,7 @@ $script:PolicyTable = @(
     'uiBloatExtras|AutoplayAllowed|DWORD|0|Off|low|0|P'
     'uiBloatExtras|DesktopSharingHubEnabled|DWORD|0|Off|safe|0|X'
     'uiBloatExtras|QRCodeGeneratorEnabled|DWORD|0|Off|safe|0|X'
+    'uiBloatExtras|ExtensionReviewPromptsEnabled|DWORD|0|Off|safe|0|RBXP'
     'uiBloatExtras|PromptForDownloadLocation|DWORD|0|Off|low|0|-'
     'uiBloatExtras|BookmarkBarEnabled|DWORD|0|Off|low|0|-'
 )
@@ -1512,7 +1522,7 @@ $script:PolicyChoices = @{
 # task.<id>.title / service.<id>.title and their .description.
 
 # ---- Hosts blocklist groups (DNS-level, separate Apply on its own page) --------------
-# Verified against brave-core v1.96.59 and the shipped chrome.dll. A hosts entry
+# Verified against brave-core v1.101.63 and the shipped chrome.dll. A hosts entry
 # matches one exact name (no wildcards), so it is only a second line of defence
 # behind the policies above. Presets only pre-tick a group when the feature it
 # belongs to is also switched off by that preset. 'components' carries the
@@ -1665,14 +1675,75 @@ function Get-PrimaryChannel {
     return 'Stable'
 }
 
+# A copy of Brave unpacked from the ZIP on Brave's release page runs from whatever folder the user picked. It has no
+# updater and is not registered with Windows, so none of the probes above can find it (issue #24). The one reliable
+# trace is a running brave.exe. The policies still reach it: it reads the same policy key as an installed Brave.
+#
+# The path found here can be launched by "View in Brave", and this window runs as administrator, so a process is only
+# trusted when (1) it runs in this Windows session - an elevated window sees every user's processes, and another
+# account must not be able to plant a brave.exe this window would start for you - and (2) its file carries a valid
+# Authenticode signature from Brave Software, Inc. A process name or a version-info text is free to fake; a signature
+# is not. The check is offline (no revocation lookup), about 40 ms, and its answer is kept per path.
+$script:PortableBrave          = $null
+$script:PortableRejected       = @{}
+$script:FakeBraveProcessPaths  = @()   # sandbox: paths of running brave.exe processes
+function Test-BraveSignedFile {
+    param([string]$Path)
+    try {
+        $sig = Get-AuthenticodeSignature -LiteralPath $Path -ErrorAction Stop
+        if ("$($sig.Status)" -ne 'Valid' -or -not $sig.SignerCertificate) { return $false }
+        return ($sig.SignerCertificate.Subject -match '(^|,\s*)O="?Brave Software, Inc\."?(,|$)')
+    } catch { return $false }
+}
+function Get-PortableBraveExecutable {
+    param([switch]$Refresh)
+    # Only a hit is kept: Brave may be started after this window, so "nothing found" is looked up again next time.
+    if ($script:PortableBrave -and $script:PortableBrave.Exe -and -not $Refresh) { return $script:PortableBrave.Exe }
+    $paths = @()
+    if ($script:SelfTestMode) { $paths = @($script:FakeBraveProcessPaths) }
+    else {
+        $session = (Get-Process -Id $PID).SessionId
+        foreach ($p in @(Get-Process -Name 'brave' -ErrorAction SilentlyContinue)) {
+            if ($p.SessionId -ne $session) { continue }
+            # Path can throw for a process that is exiting.
+            try { if ($p.Path) { $paths += $p.Path } } catch { }
+        }
+    }
+    $installed = @($script:BraveInstalls.Keys | ForEach-Object { Get-BraveExecutable -Channel $_ } | Where-Object { $_ })
+    $found = $null
+    foreach ($path in @($paths | Select-Object -Unique)) {
+        if (@($installed | Where-Object { [string]::Equals($_, $path, [System.StringComparison]::OrdinalIgnoreCase) }).Count -gt 0) { continue }
+        if (-not $script:SelfTestMode) {
+            if ($script:PortableRejected.ContainsKey($path)) { continue }
+            if (-not (Test-BraveSignedFile -Path $path)) {
+                $script:PortableRejected[$path] = $true
+                Write-Log "Ignored a running brave.exe that is not signed by Brave Software: $path" 'WARN'
+                continue
+            }
+        }
+        $found = $path
+        break
+    }
+    $script:PortableBrave = @{ Exe = $found }
+    return $found
+}
+
+# Scope is 'machine' or 'user' for an installed copy, 'portable' for a running copy found by the function above (used
+# only when nothing is installed), and empty when no Brave was found.
 function Get-BraveInfo {
     param([string]$Channel = 'Stable')
     $exe = Get-BraveExecutable -Channel $Channel
-    $info = [pscustomobject]@{ Channel = $Channel; Exe = $exe; Version = ''; Major = 0; Scope = ''; Installed = [bool]$exe }
+    $scope = ''
     if ($exe) {
-        try { $info.Version = (Get-Item -LiteralPath $exe).VersionInfo.FileVersion } catch { $info.Version = '' }
+        $scope = if ($exe.StartsWith($env:LOCALAPPDATA, [System.StringComparison]::OrdinalIgnoreCase)) { 'user' } else { 'machine' }
+    } elseif ($Channel -eq 'Stable' -and @(Get-DetectedChannels).Count -eq 0) {
+        $exe = Get-PortableBraveExecutable
+        if ($exe) { $scope = 'portable' }
+    }
+    $info = [pscustomobject]@{ Channel = $Channel; Exe = $exe; Version = ''; Major = 0; Scope = $scope; Found = [bool]$exe }
+    if ($exe) {
+        try { $info.Version = "$((Get-Item -LiteralPath $exe -ErrorAction Stop).VersionInfo.FileVersion)" } catch { $info.Version = '' }
         if ($info.Version -match '^(\d+)\.') { $info.Major = [int]$Matches[1] }
-        $info.Scope = if ($exe.StartsWith($env:LOCALAPPDATA, [System.StringComparison]::OrdinalIgnoreCase)) { 'user' } else { 'machine' }
     }
     return $info
 }
@@ -1867,14 +1938,16 @@ function Set-HostsManagedDomains {
     if ($current.Encoding -is [System.Text.UnicodeEncoding]) { $bom = $current.Encoding.GetPreamble() }
     $bytes = $bom + $current.Encoding.GetBytes($text)
 
-    # The file may be read-only, or briefly locked by antivirus.
+    # The file may be read-only, or briefly locked by antivirus. Attributes go through .NET: Set-ItemProperty only accepts
+    # Archive, Hidden, Normal, ReadOnly and System, and refuses the whole value when the file also carries another flag
+    # (NotContentIndexed is on every file of a drive whose indexing is turned off).
     $attributes = $null
     $clearedReadOnly = $false
     try {
         if (Test-Path -LiteralPath $script:HostsFile) {
-            $attributes = (Get-Item -LiteralPath $script:HostsFile).Attributes
+            $attributes = [System.IO.File]::GetAttributes($script:HostsFile)
             if ($attributes -band [System.IO.FileAttributes]::ReadOnly) {
-                Set-ItemProperty -LiteralPath $script:HostsFile -Name Attributes -Value ($attributes -bxor [System.IO.FileAttributes]::ReadOnly)
+                [System.IO.File]::SetAttributes($script:HostsFile, ($attributes -bxor [System.IO.FileAttributes]::ReadOnly))
                 $clearedReadOnly = $true
             }
         }
@@ -1891,7 +1964,7 @@ function Set-HostsManagedDomains {
     } finally {
         # The user set the read-only flag on purpose: put it back even when the write failed.
         if ($clearedReadOnly) {
-            try { Set-ItemProperty -LiteralPath $script:HostsFile -Name Attributes -Value $attributes } catch { Write-Log "Could not restore the read-only flag on the hosts file: $_" 'WARN' }
+            try { [System.IO.File]::SetAttributes($script:HostsFile, $attributes) } catch { Write-Log "Could not restore the read-only flag on the hosts file: $_" 'WARN' }
         }
     }
     # Prove it: read back and compare, so "hosts updated" is never a guess.
@@ -2045,7 +2118,7 @@ function Remove-TempShortcuts {
 # $Target is a URL such as brave://policy or an https:// address.
 function Open-InBrave {
     param([string]$Target)
-    $exe = Get-BraveExecutable -Channel (Get-PrimaryChannel)
+    $exe = (Get-BraveInfo (Get-PrimaryChannel)).Exe
     if (-not $exe) {
         [void](Show-Message -Text (T 'msg.braveMissing') -Title (T 'msg.title.info') -Icon 'Information')
         return $false
@@ -2159,18 +2232,27 @@ function Restore-OverrideBaseline {
     $src = $script:OverrideBaseline[$Toggle]
     foreach ($k in @($src.Keys)) { $script:Overrides[$Toggle][$k] = $src[$k] }
 }
-# Policies that versions 1.5-1.12 wrote and that Brave 154 no longer has (removed upstream, cloud-only or renamed).
-# They are not offered any more, but they are still this tool's own leftovers: Apply and Restore stock clean them up
-# and Verify does not call them foreign. Some (SigninAllowed, the Lens policies, IPFSEnabled) are still honoured by
-# Brave, so leaving them behind would keep sign-in or Lens switched off after a "restore".
+# Policies that older versions of this tool wrote and that the catalog no longer offers (removed upstream, cloud-only,
+# renamed or replaced). They are still this tool's own leftovers: Apply and Restore stock clean them up and Verify does
+# not call them foreign. Some (SigninAllowed, the Lens policies, IPFSEnabled) are still honoured by Brave, so leaving
+# them behind would keep sign-in or Lens switched off after a "restore".
+#   1.5-1.12, dropped in 2.0: everything up to WelcomePageOnOSUpgradeEnabled.
+#   2.0-2.0.2, dropped in 2.0.3: SafeBrowsingExtendedReportingEnabled (no effect since Chromium 145),
+#   HistorySearchSettings (feature removed in Chromium 157) and AutofillPredictionSettings (replaced by
+#   AutofillGenAiSettings in Chromium 157).
 $script:LegacyPolicyNames = @(
     'ChromeCleanupEnabled', 'ChromeCleanupReportingEnabled', 'CloudPrintSubmitEnabled', 'CloudReportingEnabled',
     'GenAiDefaultSettings', 'IPFSEnabled', 'LensDesktopNTPSearchEnabled', 'LensOverlaySettings', 'LensRegionSearchEnabled',
     'MediaRouterEnabled', 'PromotionalTabsEnabled', 'ReadingListEnabled', 'SigninAllowed', 'TabOrganizerSettings',
-    'WebTorrentDisabled', 'WelcomePageOnOSUpgradeEnabled'
+    'WebTorrentDisabled', 'WelcomePageOnOSUpgradeEnabled',
+    'SafeBrowsingExtendedReportingEnabled', 'HistorySearchSettings', 'AutofillPredictionSettings'
 )
-# Values older versions wrote that differ from what the current catalog writes.
-$script:LegacyPolicyValues = @{ 'BatterySaverModeAvailability' = @(2) }
+# Rows replaced by a successor policy: a saved configuration that ticked the old row ticks the new one on import.
+$script:RenamedPolicies = @{ 'AutofillPredictionSettings' = 'AutofillGenAiSettings' }
+# Values older versions wrote that differ from what the current catalog writes. A legacy name listed here is only ours
+# while it holds one of these values: AutofillPredictionSettings is still honoured by Brave, so a value somebody else set
+# must not be swept away as a leftover.
+$script:LegacyPolicyValues = @{ 'BatterySaverModeAvailability' = @(2); 'AutofillPredictionSettings' = @(2) }
 # The registry names behind one choice on the Search engine and startup page. A conflict on any of them is shown, kept
 # or replaced as one entry, so a search engine can never be half replaced.
 $script:OverrideGroups = @(
@@ -2305,7 +2387,7 @@ function Get-DesiredPolicyMap {
 # do not prompt again unless something else changes the value.
 function Test-OwnedPolicyValue {
     param([string]$Name, $Value, [string]$Kind, $Siblings = $null)
-    if ($script:LegacyPolicyNames -contains $Name) { return $true }
+    if ($script:LegacyPolicyNames -contains $Name -and -not $script:LegacyPolicyValues.ContainsKey($Name)) { return $true }
     $text = "$Value"
     if ($script:LegacyPolicyValues.ContainsKey($Name) -and @($script:LegacyPolicyValues[$Name] | Where-Object { "$_" -eq $text }).Count -gt 0) { return $true }
     return ($script:AppliedLedger.ContainsKey($Name) -and $script:AppliedLedger[$Name] -eq $text)
@@ -2707,7 +2789,8 @@ function Import-ConfigObject {
     $unknown = 0
     if ($Cfg.policies) {
         foreach ($p in $Cfg.policies.PSObject.Properties) {
-            $item = Get-BfoItem 'Policy' $p.Name
+            $name = if ($script:RenamedPolicies.ContainsKey($p.Name)) { $script:RenamedPolicies[$p.Name] } else { $p.Name }
+            $item = Get-BfoItem 'Policy' $name
             if ($item) { Set-ItemChecked $item (ConvertTo-BoolStrict $p.Value) } else { $unknown++ }
         }
     }
@@ -2808,6 +2891,15 @@ function Import-CurrentPolicyState {
         $item.Baseline = [bool]$item.Checked
         $item.BaselineValue = $item.Value
         $item.Loaded = $true
+    }
+    # A row replaced by a successor: when the old policy still holds the value this tool wrote, the successor starts
+    # ticked (as a pending change), so the next Apply moves the setting across instead of only clearing the old name.
+    foreach ($old in $script:RenamedPolicies.Keys) {
+        $successor = Get-BfoItem 'Policy' $script:RenamedPolicies[$old]
+        if ($successor -and -not $successor.Checked -and $snap.Values.ContainsKey($old) -and
+            (Test-OwnedPolicyValue -Name $old -Value $snap.Values[$old] -Kind $snap.Kinds[$old])) {
+            Set-ItemChecked $successor $true
+        }
     }
 
     # Overrides: ticked only when the registry holds a value that maps back to
@@ -3030,6 +3122,8 @@ function New-VerifyReport {
         $info = Get-BraveInfo -Channel $ch
         [void]$r.AppendLine("Installed: $ch $($info.Version) ($($info.Scope) install)")
     }
+    $portable = Get-PortableBraveExecutable
+    if ($portable) { [void]$r.AppendLine("Portable copy running (no updater; updated by replacing it): $portable") }
     [void]$r.AppendLine('')
     [void]$r.AppendLine("=== $($script:PolicyKeyPath) ===")
     $snap = Read-PolicySnapshot -Path $script:PolicyKeyPath
@@ -3050,7 +3144,9 @@ function New-VerifyReport {
         [void]$r.AppendLine("  Mismatch (wrong value): $($wrong.Count)")
         if ($missing.Count) { [void]$r.AppendLine('  -- missing:'); foreach ($n in $missing) { [void]$r.AppendLine("     - $n") } }
         if ($wrong.Count)   { [void]$r.AppendLine('  -- mismatch:'); foreach ($n in $wrong) { [void]$r.AppendLine("     - $n") } }
-        $leftovers = @($snap.Values.Keys | Where-Object { $script:LegacyPolicyNames -contains $_ } | Sort-Object)
+        $leftovers = @($snap.Values.Keys | Where-Object {
+            ($script:LegacyPolicyNames -contains $_) -and (Test-OwnedPolicyValue -Name $_ -Value $snap.Values[$_] -Kind $snap.Kinds[$_])
+        } | Sort-Object)
         if ($leftovers.Count -gt 0) {
             [void]$r.AppendLine("  Leftovers from older versions of this tool: $($leftovers.Count) (Apply or Restore stock removes them)")
             foreach ($n in $leftovers) { [void]$r.AppendLine("     - $n") }
@@ -4882,6 +4978,7 @@ function Set-ComboLabels {
 
 #region UI: updater page ------------------------------------------------------------------
 $script:UpdaterLoaded = $false
+$script:UpdaterNote   = $null
 
 function New-UpdaterPage {
     $panel = New-Ctl 'Panel' @{ Dock = 'Fill'; BackColor = $script:Clr.White; Visible = $false }
@@ -4907,7 +5004,16 @@ function New-UpdaterPage {
     $btns.Controls.AddRange([System.Windows.Forms.Control[]]@($bCheck, $bScan))
     $wt.Controls.Add($btns, 1, 0)
 
+    # Shown once the scan finds no updater at all (a portable copy, or one installed without its updater): Brave can
+    # still show an update notice there, and restarting it does not install anything (issue #24).
+    $note = New-Ctl 'Panel' @{ Dock = 'Top'; AutoSize = $true; AutoSizeMode = 'GrowAndShrink'; BackColor = $script:Clr.Selection; Padding = (New-Object System.Windows.Forms.Padding(18, 8, 16, 8)); Visible = $false }
+    $nl = New-Ctl 'Label' @{ Dock = 'Top'; AutoSize = $true; MaximumSize = (New-Object System.Drawing.Size(900, 0)); ForeColor = $script:Clr.Ink; BackColor = $script:Clr.Selection } $note
+    [void](Set-Loc $nl 'updater.noUpdater'); [void](Set-LocFont $nl -Size 9)
+    $script:UpdaterNote = $note
+
+    # Docking runs from the back of the z-order: the warning ends up on top, the note under it, the grid fills the rest.
     $panel.Controls.Add($g)
+    $panel.Controls.Add($note)
     $panel.Controls.Add($warn)
     $g.BringToFront()
     $g.SuspendLayout()
@@ -4924,9 +5030,21 @@ function Load-UpdaterState {
     try {
         Import-CurrentSystemState -Refresh:$Refresh
         $script:UpdaterLoaded = $true
+        # A portable copy may have been started since the window opened.
+        if ($Refresh) { [void](Get-PortableBraveExecutable -Refresh); Update-BraveInfo }
     } finally { $script:Form.UseWaitCursor = $false }
+    $none = Test-NoUpdaterFound
+    if ($script:UpdaterNote) { $script:UpdaterNote.Visible = $none }
+    if ($none) { Write-Log (T 'log.updater.none') 'INFO' }
     Update-AllItemViews
     Update-Chrome
+}
+
+# True once the updater rows were read and not one task or service of Brave's updater exists on this PC.
+function Test-NoUpdaterFound {
+    $rows = @($script:Items | Where-Object { $_.Kind -eq 'Task' -or $_.Kind -eq 'Service' })
+    if ($rows.Count -eq 0 -or @($rows | Where-Object { -not $_.Loaded }).Count -gt 0) { return $false }
+    return (@($rows | Where-Object { $_.Detail -gt 0 }).Count -eq 0)
 }
 #endregion
 
@@ -5904,15 +6022,25 @@ function Sync-KeptExistingToUi {
 
 function Update-BraveInfo {
     $info = Get-BraveInfo (Get-PrimaryChannel)
-    if ($info.Installed) {
-        $scope = if ($info.Scope -eq 'user') { T 'header.scope.user' } else { T 'header.scope.machine' }
+    if ($info.Found) {
+        $scope = switch ($info.Scope) {
+            'user'     { T 'header.scope.user' }
+            'portable' { T 'header.scope.portable' }
+            default    { T 'header.scope.machine' }
+        }
         $script:LblBrave.Text = T 'header.braveDetected' @($info.Version, $scope)
         $others = @(Get-DetectedChannels | Where-Object { $_ -ne $info.Channel } | ForEach-Object { '{0} {1}' -f $_, (Get-BraveInfo $_).Version })
         $tip = T 'header.policiesShared'
         if ($others.Count -gt 0) { $tip += "`r`n" + (T 'header.alsoInstalled' @(($others -join ', '))) }
+        if ($info.Scope -eq 'portable') { $tip += "`r`n" + (T 'header.portablePath' @($info.Exe)) }
+        else {
+            $portable = Get-PortableBraveExecutable
+            if ($portable) { $tip += "`r`n" + (T 'header.portableToo' @($portable)) }
+        }
         $script:ToolTip.SetToolTip($script:LblBrave, $tip)
     } else {
         $script:LblBrave.Text = T 'header.braveNotFound'
+        $script:ToolTip.SetToolTip($script:LblBrave, '')
     }
     if ($script:LblCompat) {
         $note = ''
@@ -6385,7 +6513,16 @@ $form.Add_Shown({
     Invoke-Guarded 'Startup' {
         Write-Log ("Brave Free Origin v{0} - running as administrator, OK." -f $script:AppVersion)
         $info = Get-BraveInfo (Get-PrimaryChannel)
-        Write-Log ("Brave version: {0} ({1} install)" -f $(if ($info.Version) { $info.Version } else { 'not found' }), $info.Scope)
+        $where = switch ($info.Scope) {
+            ''         { 'no installed or running copy found' }
+            'portable' { "portable copy at $($info.Exe), no updater" }
+            default    { "$($info.Scope) install" }
+        }
+        Write-Log ("Brave version: {0} ({1})" -f $(if ($info.Version) { $info.Version } else { 'unknown' }), $where)
+        if ($info.Scope -ne 'portable') {
+            $portable = Get-PortableBraveExecutable
+            if ($portable) { Write-Log "A portable copy of Brave is also running: $portable" 'INFO' }
+        }
         Write-Log ("UI locale: {0}" -f $script:CurrentLocale)
         Invoke-LoadCurrentState
         Update-GridColumnVisibility

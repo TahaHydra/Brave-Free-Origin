@@ -2,9 +2,9 @@
 
 # Brave Free Origin - what every setting does
 
-This is the complete list of what Brave Free Origin v2.0.2 can change: **101 Brave policies** on 12 pages, 6 presets, a DNS blocklist and the optional updater switches. Everything here is reversible: unticking a row and pressing **Apply** removes it, and **Restore stock** removes everything the tool ever set.
+This is the complete list of what Brave Free Origin v2.0.3 can change: **102 Brave policies** on 12 pages, 6 presets, a DNS blocklist and the optional updater switches. Everything here is reversible: unticking a row and pressing **Apply** removes it, and **Restore stock** removes everything the tool ever set.
 
-> **Checked against Brave 154.1.96.59 (Chromium 154) on 2026-09-29.** Brave adds, renames and retires policies over time. On a newer Brave a few rows may be renamed or gone (Brave ignores a policy it does not know, so nothing breaks); on an older one some rows may not exist yet. Open `brave://policy` to see exactly what your Brave accepted.
+> **Checked against Brave 159.1.101.63 (Chromium 159) on 2026-12-10.** Brave adds, renames and retires policies over time. On a newer Brave a few rows may be renamed or gone (Brave ignores a policy it does not know, so nothing breaks); on an older one some rows may not exist yet. Open `brave://policy` to see exactly what your Brave accepted.
 
 ## How to read the tables
 
@@ -26,7 +26,7 @@ A preset only ticks boxes; nothing is written until you press **Apply**. Presets
 | **Recommended** | Quick Debloat plus telemetry off, Chromium's AI and promo features off, and Brave's protections locked on. Passwords, autofill, sync, updates and session restore are left alone. | Low risk | 42 | 7 |
 | **Origin Mode** | The free, local version of Brave Origin's idea: no Leo, Rewards, Wallet, VPN, News, Talk, Tor, Wayback Machine, Playlist, Speedreader, Email Aliases or usage analytics, with Shields kept strong. | Low risk | 16 | 6 |
 | **Privacy + Boost** | Origin Mode and Recommended together, plus Memory Saver, Battery Saver, no background running, no Cast and no Live Caption download. A lighter browser for gaming, streaming or low-power laptops. | Medium risk | 54 | 7 |
-| **Max Performance** | Privacy + Boost, plus a blank new tab and home page, a fresh start on every launch (no session restore) and a smaller disk cache. The plainest, fastest Brave. | Medium risk | 61 | 7 |
+| **Max Performance** | Privacy + Boost, plus a blank new tab and home page, a fresh start on every launch (no session restore) and a smaller disk cache. The plainest, fastest Brave. | Medium risk | 62 | 7 |
 | **Max Privacy** | Recommended plus strict privacy: no sign-in, sync or imports, no autofill or password prompts, HTTPS only, and site data is forgotten when a tab closes. Expect signed-out sites and extra clicks. | High risk | 73 | 8 |
 | **Stock / None** | Stock Brave. Nothing is ticked, so Apply removes everything this tool set and hands control back to Brave. | No changes | 0 | 0 |
 
@@ -128,7 +128,6 @@ Safe Browsing details and the prompts Brave shows about itself.
 | Setting | What it does | Policy | Writes | Risk | Quick | Rec. | Origin | Boost | Max perf. | Max priv. |
 | --- | --- | --- | --- | --- | :---: | :---: | :---: | :---: | :---: | :---: |
 | Keep Safe Browsing on Standard | Keeps Safe Browsing (dangerous-site and download warnings) on Standard and blocks "Enhanced" (shares more data with Google) and "Off". | `SafeBrowsingProtectionLevel` | `1` (value set, already Brave's default) | Low |  |  |  |  |  | x |
-| Never send extra Safe Browsing reports | Stops sending system information and page content to Google when a threat is detected. Brave already has this off; ticking locks it. | `SafeBrowsingExtendedReportingEnabled` | `0` (feature off, already Brave's default) | Safe |  | x |  | x | x | x |
 | Block download deep-scan uploads | Stops suspicious downloads from being uploaded to Google for a malware scan. Brave already has this off; ticking locks it. | `SafeBrowsingDeepScanningEnabled` | `0` (feature off, already Brave's default) | Safe |  | x |  | x | x | x |
 | Stop Safe Browsing surveys | Prevents Safe Browsing satisfaction surveys from appearing. | `SafeBrowsingSurveysEnabled` | `0` (feature off, already Brave's default) | Safe |  | x |  | x | x | x |
 | Stop "make Brave default" prompts | Stops Brave from checking whether it is your default browser and asking you to change it. Set your default in Windows Settings instead. | `DefaultBrowserSettingEnabled` | `0` (feature off) | Safe |  | x |  | x | x | x |
@@ -142,10 +141,9 @@ Brave's own AI plus the Google-based AI features that ship with Chromium. Tickin
 
 | Setting | What it does | Policy | Writes | Risk | Quick | Rec. | Origin | Boost | Max perf. | Max priv. |
 | --- | --- | --- | --- | --- | :---: | :---: | :---: | :---: | :---: | :---: |
-| Turn off Brave's on-device AI | Hides Brave's on-device AI features (such as history embeddings) and stops the AI model component from being installed. | `BraveLocalAIEnabled` | `0` (feature off) | Low |  | x | x | x | x | x |
+| Turn off Brave's on-device AI | Hides Brave's on-device AI features (such as semantic history search) and stops the AI model component from being installed. | `BraveLocalAIEnabled` | `0` (feature off) | Low |  | x | x | x | x | x |
 | Turn off "Help me write" | Blocks "Help me write", Google's AI writing helper for text boxes on the web. | `HelpMeWriteSettings` | `2` (feature off, already Brave's default) | Safe |  | x |  | x | x | x |
 | Turn off AI-generated themes | Blocks the feature that generates custom themes and wallpapers with AI. | `CreateThemesSettings` | `2` (feature off, already Brave's default) | Safe |  | x |  | x | x | x |
-| Turn off AI history search | Blocks Google's AI history search, which answers questions using the content of pages in your history. | `HistorySearchSettings` | `2` (feature off, already Brave's default) | Safe |  | x |  | x | x | x |
 | Turn off AI helpers in DevTools | DevTools' Console Insights and AI assistance send errors, code and network details to a Google AI model. Ticking turns them off; developers lose the AI hints. | `DevToolsGenAiSettings` | `2` (feature off, already Brave's default) | Low |  | x |  | x | x | x |
 | Turn off Gemini integration | Blocks the Gemini app integration in the browser. | `GeminiSettings` | `1` (feature off, already Brave's default) | Safe |  | x |  | x | x | x |
 | Turn off Google AI Mode shortcuts | Blocks Google's AI Mode shortcuts in the address bar and New Tab search box. Only relevant when Google is your search engine. | `AIModeSettings` | `1` (feature off, already Brave's default) | Safe |  | x |  | x | x | x |
@@ -153,7 +151,8 @@ Brave's own AI plus the Google-based AI features that ship with Chromium. Tickin
 | Stop sharing page content with Google AI | Stops the browser from sharing page or file content with Google AI Mode and Lens. This one policy replaces the older Lens policies. | `SearchContentSharingSettings` | `1` (feature off, already Brave's default) | Safe |  | x |  | x | x | x |
 | Do not download the on-device AI model | Stops Chromium's large on-device AI model from being downloaded, and deletes it if it is already there. | `GenAILocalFoundationalModelSettings` | `1` (feature off, already Brave's default) | Safe |  | x |  | x | x | x |
 | Turn off AI tab comparison | Blocks the AI tool that compares information across your open tabs. | `TabCompareSettings` | `2` (feature off, already Brave's default) | Safe |  | x |  | x | x | x |
-| Turn off AI-enhanced autofill | Stops Chromium from using generative AI to understand forms and fill more fields. | `AutofillPredictionSettings` | `2` (feature off, already Brave's default) | Safe |  | x |  | x | x | x |
+| Turn off AI-enhanced autofill | Stops autofill from sending the layout of web forms to a Google AI model to fill more fields, and blocks "Find and Fill with Gemini". It replaces the older AI autofill policy. | `AutofillGenAiSettings` | `2` (feature off, already Brave's default) | Safe |  | x |  | x | x | x |
+| Turn off AI virtual try-on | Blocks "Try on You", Google's AI feature for virtually trying on clothes you find on shopping sites. | `TryOnYouSettings` | `2` (feature off, already Brave's default) | Safe |  | x |  | x | x | x |
 
 ## Sign-in, sync and import
 
@@ -191,6 +190,7 @@ Memory, battery, disk and what opens when Brave starts.
 | --- | --- | --- | --- | --- | :---: | :---: | :---: | :---: | :---: | :---: |
 | Turn on Memory Saver | Puts tabs you have not used for a while to sleep so their memory can be reused. They reload when you return to them. | `HighEfficiencyModeEnabled` | `1` (protection on) | Low |  |  |  | x | x |  |
 | Use Battery Saver on low battery | Reduces animations and background work when a laptop is unplugged and the battery is low. Users cannot turn Battery Saver off. | `BatterySaverModeAvailability` | `1` (protection on) | Low |  |  |  | x | x |  |
+| Always freeze background tabs | Pauses scripts and timers in tabs left unused in the background, to save CPU and battery; they resume at once when you return. Tabs playing sound, in a call or sharing your screen keep running, but a silent web app (a timer, a chat) can fall behind until you open its tab. | `BackgroundTabFreezingEnabled` | `1` (protection on, already Brave's default) | Low |  |  |  |  | x |  |
 | Set GPU hardware acceleration | Lets Brave use your graphics card to draw pages and decode video. On is Brave's default. Pick Off only to work around GPU driver glitches, artifacts or crashes - video and scrolling get slower. | `HardwareAccelerationModeEnabled` | `1 / 0` (you choose, already Brave's default) | Low |  |  |  |  |  |  |
 | Limit the disk cache to 250 MB | Caps how much disk space the page cache may use (250 MB). The limit is a hint, not exact, and heavy browsing re-downloads more files. | `DiskCacheSize` | `262144000` (value set) | Low |  |  |  |  | x |  |
 | Start on the New Tab page | Brave normally continues where you left off. Ticking makes it always open the New Tab page instead, and you lose your tabs after a restart or crash. | `RestoreOnStartup` | `5` (value set) | Medium |  |  |  |  | x |  |
@@ -212,6 +212,7 @@ Small interface features you can remove.
 | Block media autoplay | Stops videos and audio from starting on their own. Sites need a click to play, so some previews and players wait for you. | `AutoplayAllowed` | `0` (feature off) | Low |  |  |  |  |  | x |
 | Remove the Share button | Removes the Share menu from the address bar and the page right-click menu. | `DesktopSharingHubEnabled` | `0` (feature off) | Safe |  |  |  |  | x |  |
 | Remove "Create QR code" | Removes "Create QR code for this page" from the address bar and the right-click menu. | `QRCodeGeneratorEnabled` | `0` (feature off) | Safe |  |  |  |  | x |  |
+| Hide extension rating prompts | Removes the "Rate it" links and review prompts for installed extensions from the toolbar, menus and the extensions page. | `ExtensionReviewPromptsEnabled` | `0` (feature off) | Safe |  | x |  | x | x | x |
 | Save downloads without asking | Downloads start at once into your Downloads folder instead of asking where to save each file. Unwanted downloads are less obvious. | `PromptForDownloadLocation` | `0` (feature off) | Low |  |  |  |  |  |  |
 | Hide the bookmarks bar | Hides the bookmarks bar under the address bar, and it cannot be shown again in Settings. | `BookmarkBarEnabled` | `0` (feature off) | Low |  |  |  |  |  |  |
 
