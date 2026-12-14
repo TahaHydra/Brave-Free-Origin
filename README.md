@@ -28,7 +28,7 @@ Opens the Windows desktop app in one of seven languages. [Portable ZIP and Windo
 ### Linux preview · Terminal
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/TahaHydra/Brave-Free-Origin/main/install/bfo-linux.py | python3 -I -
+curl -fsSL https://xhydra.fr/bfo-linux | python3 -I -
 ```
 
 Use **Python 3.8+**, curl and a native Brave package. Run as your usual user. Install Python Tk for the desktop window, or use the keyboard menu or CLI. [Linux guide](docs/LINUX.md) · [Inspect the launcher](https://github.com/TahaHydra/Brave-Free-Origin/blob/main/install/bfo-linux.py)
@@ -37,12 +37,7 @@ Both launchers verify the app’s SHA-256 before starting it. Only run a launche
 
 [Brave Origin is free on Linux](https://brave.com/origin/linux/). BFO lets you keep regular Brave and turn off just the features you choose. Its six Linux presets leave session restore, sign-in, Sync, Wallet, VPN and Tor alone.
 
-<details>
-<summary>See the Linux desktop app</summary>
-
 ![Linux app with the Recommended preset selected](images/linux.png)
-
-</details>
 
 ---
 

@@ -28,10 +28,12 @@ Windows 图形界面支持七种语言。也可以[下载便携 ZIP 包](#安装
 ### Linux 预览版 · 终端
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/TahaHydra/Brave-Free-Origin/main/install/bfo-linux.py | python3 -I -
+curl -fsSL https://xhydra.fr/bfo-linux | python3 -I -
 ```
 
 需要原生 Brave 软件包、Python 3.8 或更高版本和 curl。请以普通用户身份运行。安装 Python Tk 后会打开图形界面，也可使用终端菜单或命令行。[Brave Origin 在 Linux 上免费](https://brave.com/origin/linux/)。如果想继续使用普通版 Brave，可用本工具单独关闭 Leo 等功能。Linux 版界面和 [Linux 使用指南](docs/LINUX.md) 目前为英文。
+
+![Linux 桌面应用，已选择“推荐”预设](images/linux.png)
 
 两个启动脚本都会先校验应用的 SHA-256。请只运行信任的脚本。更改会影响所有用户，请先预览。下文介绍 Windows 版。
 

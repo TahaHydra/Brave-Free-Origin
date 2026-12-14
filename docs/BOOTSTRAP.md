@@ -4,7 +4,7 @@
 
 The [Linux launcher](https://github.com/TahaHydra/Brave-Free-Origin/blob/main/install/bfo-linux.py) checks the SHA-256 of the GitHub release asset named `bfo.py`. Only while the latest release is Windows-only v2.0.3, the default command uses the fixed preview commit and SHA-256 in the launcher. Explicit release tags, missing digests and failed checks never fall back to the preview. The app itself makes no downloads.
 
-The README uses the raw GitHub URL directly. For the site shortcut, redirect `/bfo-linux` to `https://raw.githubusercontent.com/TahaHydra/Brave-Free-Origin/main/install/bfo-linux.py`. Keep `/bfo` for PowerShell.
+The READMEs and the [Linux guide](LINUX.md) quote `curl -fsSL https://xhydra.fr/bfo-linux | python3 -I -`. The site's `/bfo-linux` route must serve `https://raw.githubusercontent.com/TahaHydra/Brave-Free-Origin/main/install/bfo-linux.py` (a redirect is simplest), the same way `/bfo` serves the PowerShell launcher. Keep `/bfo` for PowerShell. The raw GitHub URL keeps working as a fallback.
 
 Test from a Linux terminal, first in download-only mode, then normally.
 

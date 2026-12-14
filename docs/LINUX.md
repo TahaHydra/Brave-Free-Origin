@@ -9,7 +9,7 @@ Keep regular Brave and turn off only the features you choose. For example, you c
 Use a [native Brave package](https://brave.com/linux/) and **Python 3.8 or newer**. Run the [one-command launcher](#one-command-launcher) as your usual user in a Linux terminal with curl.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/TahaHydra/Brave-Free-Origin/main/install/bfo-linux.py | python3 -I -
+curl -fsSL https://xhydra.fr/bfo-linux | python3 -I -
 ```
 
 If you already have [bfo.py](../bfo.py), open a terminal in its folder and run it directly.
@@ -96,3 +96,5 @@ Other native packages that read the same directory should work. Browser versions
 The [launcher](https://github.com/TahaHydra/Brave-Free-Origin/blob/main/install/bfo-linux.py) runs before the app is verified. Read it first if you prefer. While the latest release is Windows-only v2.0.3, the default command downloads the [pinned Linux preview](https://github.com/TahaHydra/Brave-Free-Origin/blob/bd9139715e21c3a61957766b4d75a68aa031d8e8/bfo.py) and checks the SHA-256 stored in the launcher. When the latest release includes `bfo.py`, it checks GitHub's release asset digest instead. A mismatch stops the launch.
 
 The app runs from a temporary directory that is cleaned up on exit. For a verified copy to keep and inspect, replace `python3 -I -` after the pipe with `BFO_NO_LAUNCH=1 python3 -I -`. To request a particular release, use `BFO_VERSION` on that command with a tag that includes Linux. An explicit tag never selects the preview.
+
+The same launcher is also served straight from GitHub: `curl -fsSL https://raw.githubusercontent.com/TahaHydra/Brave-Free-Origin/main/install/bfo-linux.py | python3 -I -`.
