@@ -20,18 +20,20 @@ jobs:
     name: Linux picker and CLI (Python ${{ matrix.python }})
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         python: ['3.8', '3.12', '3.14']
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: ${{ matrix.python }}
+      # Use the same distribution for all versions. New Ubuntu runners lack Python 3.8.
       - name: Check Linux catalog and run isolated tests
         run: |
-          python tools/export_linux.py
+          docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/tmp \
+            -v "$PWD:/work" -w /work "python:${{ matrix.python }}-slim-bookworm" sh -ec '
+              python tools/export_linux.py
+              python -B -m unittest discover -s tools -p "test_linux*.py" -v
+            '
           git diff --exit-code -- bfo.py
-          python -m unittest discover -s tools -p 'test_linux*.py' -v
 
   # ---------------------------------------------------------------------------
   # Static checks: everything that can be verified without running the app.
