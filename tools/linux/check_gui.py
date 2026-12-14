@@ -22,6 +22,8 @@ def main():
     root.update()
     assert app.logo.width() == 96
     assert app.mark.height() == 48
+    assert app.installs == bfo.Installations(("Stable",), ())
+    assert "Brave Stable" in app.note["text"]
     assert len(app.rows.pack_slaves()) == len(bfo.POLICIES)
 
     def review(action):

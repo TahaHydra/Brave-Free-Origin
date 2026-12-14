@@ -5,7 +5,6 @@ import hashlib
 import json
 import os
 from pathlib import Path
-import shutil
 import stat
 import subprocess
 import sys
@@ -147,14 +146,55 @@ class Problem(Exception):
     pass
 
 
-def native_brave():
-    # A hint only. Distribution packages and portable copies use other names.
-    for binary in ("brave-browser", "brave-browser-stable", "brave", "brave-browser-beta",
-                   "brave-browser-nightly", "brave-bin"):
-        path = shutil.which(binary)
-        if path and "/snap/" not in path and Path(path).resolve().name != "snap":
-            return True
-    return False
+class Installations(NamedTuple):
+    channels: tuple
+    unverified: tuple
+
+    def summary(self):
+        return "Brave " + ", ".join(self.channels) if self.channels else "Native Brave not detected"
+
+    def report(self):
+        result = self.summary() + (" detected." if self.channels else ".")
+        if self.unverified:
+            result += " " + " and ".join(self.unverified) + " detected but policy support is unverified."
+        return result
+
+
+def detect_brave():
+    # Check known launchers without running them or reading any browser profile.
+    directories = {Path(p) for p in os.get_exec_path() if os.path.isabs(p)}
+    directories.update(map(Path, ("/usr/bin", "/usr/local/bin", "/snap/bin", "/var/lib/snapd/snap/bin")))
+    data = os.getenv("XDG_DATA_HOME") or Path.home() / ".local/share"
+    return find_brave(directories, Path("/opt/brave.com"), (Path("/var/lib/flatpak"), Path(data) / "flatpak"))
+
+
+def find_brave(directories, opt, flatpak_roots):
+    channels, unverified = [], set()
+    for channel, folder, aliases in (
+        ("Stable", "brave", ("brave-browser", "brave-browser-stable", "brave", "brave-bin")),
+        ("Beta", "brave-beta", ("brave-browser-beta", "brave-beta", "brave-beta-bin")),
+        ("Nightly", "brave-nightly", ("brave-browser-nightly", "brave-nightly", "brave-nightly-bin")),
+    ):
+        candidates = [opt / folder / "brave"]
+        candidates.extend(d / name for d in directories for name in aliases)
+        for path in candidates:
+            try:
+                if not os.access(path, os.X_OK) or not path.is_file():
+                    continue
+                target = path.resolve(strict=True)
+            except (OSError, RuntimeError):
+                continue
+            if target.name == "snap" or "snap" in path.parts or "snap" in target.parts:
+                unverified.add("Snap")
+            elif target.name == "com.brave.Browser" or "flatpak" in target.parts:
+                unverified.add("Flatpak")
+            elif channel not in channels:
+                channels.append(channel)
+    for root in flatpak_roots:
+        if os.access(root / "exports/bin/com.brave.Browser", os.X_OK) or os.access(
+                root / "app/com.brave.Browser/current/active", os.F_OK):
+            unverified.add("Flatpak")
+    return Installations(tuple(channels), tuple(sorted(unverified)))
 
 
 def preset(name):
@@ -336,7 +376,7 @@ def arguments(argv):
     commands.add_parser("tui", help="use the keyboard-driven terminal picker")
     listing = commands.add_parser("list", help="find a setting by name, group or description")
     listing.add_argument("search", nargs="?", default="")
-    commands.add_parser("status", help="show BFO settings and other managed keys")
+    commands.add_parser("status", help="show detected Brave channels, BFO settings and other managed keys")
     for name, help_text in [
         ("preview", "show pending changes without writing"),
         ("apply", "confirm and apply a selection for all users"),
@@ -392,6 +432,7 @@ def run(argv):
     if args.command in (None, "tui"):
         return interactive(current, previous)
     if args.command == "status":
+        print(detect_brave().report())
         print(f"{len(current)} BFO settings in {FILE}")
         for line in changes(set(), current):
             print(line)
@@ -414,8 +455,7 @@ def run(argv):
         if os.geteuid() or args.expected != [selection_id(current), selection_id(desired)]:
             raise Problem("Settings changed since preview. Start again.")
         return save(current, desired)
-    if desired and not native_brave():
-        print("Native Brave not detected. Snap and Flatpak may ignore these policies.", file=sys.stderr)
+    print(detect_brave().report())
     print(f"{FILE}   All users   {len(desired)} selected")
     for line in changes(current, desired):
         print(line)
@@ -486,8 +526,6 @@ class Desktop:
             link = self.button(links, label, lambda target=url: self.open_link(target), self.navy, "#b9d1f6")
             link.configure(font=(self.family, 9, "underline"), padx=3, pady=1)
             link.pack(side="left", padx=(0, 9))
-        self.label(rail, "DEBIAN  /  TEST ONLY" if verify else "LINUX  /  LOCAL", 9, "#9adacb", True).pack(
-            side="bottom", anchor="w", padx=22, pady=(12, 0))
         if verify:
             self.button(rail, "Verify in Brave", lambda: self.task(verify), "#28415f", "white").pack(
                 side="bottom", padx=12, fill="x")
@@ -499,7 +537,9 @@ class Desktop:
         self.button(footer, "Reset", lambda: self.select(None), "white", self.blue).pack(side="right", padx=8)
         self.summary = self.label(footer, "", 11, self.ink, True)
         self.summary.pack(anchor="w")
-        self.note = self.label(footer, "Only the test container changes." if verify else "Applies to all users on this machine.", 9)
+        self.installs = None if verify else detect_brave()
+        note = "Only the test container changes." if verify else self.installs.summary() + "  ·  All users"
+        self.note = self.label(footer, note, 9)
         self.note.pack(anchor="w")
 
         body = tk.Frame(root, bg=self.bg)
@@ -675,9 +715,9 @@ class Desktop:
             messagebox.showwarning("Managed elsewhere", str(exc), parent=self.root)
             return
         lines = list(changes(self.current, self.desired))
-        hint = "Only the disposable Debian container will change." if self.verify else "All users will be affected. Confirm sudo in your terminal if prompted."
-        if not self.verify and self.desired and not native_brave():
-            hint += " Native Brave was not detected."
+        hint = "Only the disposable Debian container will change." if self.verify else (
+            self.installs.report() + " Settings apply to all users of Brave copies that read the system policy folder."
+            " Confirm sudo in your terminal if prompted.")
         if access_warning(self.current, self.desired):
             hint += " Manual settings can block access to a feature. Cancel if anyone relies on it."
         self.dialog("Review changes", hint, "\n".join(lines), self.write)
@@ -780,7 +820,7 @@ def picker(screen, current, previous, owners):
         accent, good, warn, focus = (c.color_pair(i) | c.A_BOLD for i in range(1, 5))
 
     desired = current.copy()
-    detected = native_brave()
+    detected = detect_brave()
     mode, query, notice = None, "", ""
     filtering = selected_only = review = False
     index = 0
@@ -815,8 +855,10 @@ def picker(screen, current, previous, owners):
                 line(i, " " + row, focus if start + i - 4 == index else style)
             if not entries:
                 line(5, " No pending changes.")
-            if not detected and desired:
-                line(height - 5, " Native Brave not detected. Check your package.", warn)
+            if detected.unverified:
+                line(height - 5, " Unverified policy support: " + ", ".join(detected.unverified), warn)
+            else:
+                line(height - 5, " " + detected.summary(), 0 if detected.channels else warn)
             if access_warning(current, desired):
                 line(height - 4, " Some features may become inaccessible. Check marked rows.", warn)
             line(height - 3, " + Enforce    - Release    Other files stay untouched.")

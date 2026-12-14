@@ -27,10 +27,37 @@ class LinuxTests(unittest.TestCase):
 
     def cli(self, *args):
         output = io.StringIO()
-        with contextlib.redirect_stdout(output), patch.object(bfo, "native_brave", return_value=True), \
+        installs = bfo.Installations(("Stable",), ())
+        with contextlib.redirect_stdout(output), patch.object(bfo, "detect_brave", return_value=installs), \
                 patch.object(os, "geteuid", return_value=0):
             bfo.run(args)
         return output.getvalue()
+
+    def test_find_channels_with_aliases_and_sandboxed_packages(self):
+        root = bfo.BASE.parent.parent
+        bin_dir, snap_dir, opt = root / "bin", root / "snap/bin", root / "opt"
+        exports = root / "flatpak/exports/bin"
+        for folder in (bin_dir, snap_dir, opt / "brave-nightly", exports):
+            folder.mkdir(parents=True)
+
+        def find():
+            return bfo.find_brave([snap_dir, bin_dir], opt, [root / "flatpak"])
+
+        (bin_dir / "brave").touch(mode=0o644)
+        (bin_dir / "brave-bin").symlink_to("missing")
+        self.assertEqual(find(), ((), ()))
+        (bin_dir / "snap").touch(mode=0o755)
+        (snap_dir / "brave").symlink_to(bin_dir / "snap")
+        (exports / "com.brave.Browser").touch(mode=0o755)
+        self.assertEqual(find(), ((), ("Flatpak", "Snap")))
+        (bin_dir / "brave").chmod(0o755)
+        (bin_dir / "brave-browser-stable").symlink_to("brave")
+        (bin_dir / "brave-browser-beta").touch(mode=0o755)
+        (opt / "brave-nightly/brave").touch(mode=0o755)
+        found = find()
+        self.assertEqual(found, (("Stable", "Beta", "Nightly"), ("Flatpak", "Snap")))
+        self.assertIn("policy support is unverified", found.report())
+        self.assertIn("Brave Stable detected", self.cli("status"))
 
     def test_preset_membership_and_types(self):
         self.assertEqual(len(bfo.POLICIES), 42)
