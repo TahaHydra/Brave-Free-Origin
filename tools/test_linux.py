@@ -225,6 +225,17 @@ class LauncherTests(unittest.TestCase):
             with patch.object(launcher, "fetch", return_value=json.dumps(self.release)), self.assertRaises(ValueError):
                 launcher.download(None)
 
+    def test_preview_only_for_default_windows_only_release(self):
+        release = json.dumps({"tag_name": "v2.0.3", "assets": [{"name": "Brave-Free-Origin.zip"}]})
+        app = Path("bfo.py").read_bytes()
+        with patch.object(launcher, "fetch", side_effect=[release, app]) as fetch:
+            self.assertEqual(launcher.download(None), app)
+            self.assertTrue(fetch.call_args_list[1][0][0].endswith("/" + launcher.PREVIEW_COMMIT + "/bfo.py"))
+        with patch.object(launcher, "fetch", side_effect=[release, b"tampered"]), self.assertRaises(ValueError):
+            launcher.download(None)
+        with patch.object(launcher, "fetch", return_value=release), self.assertRaises(ValueError):
+            launcher.download("v2.0.3")
+
     def test_download_only_and_cleanup(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(tempfile, "tempdir", tmp), \
                 patch.object(launcher, "download", return_value=self.data), \

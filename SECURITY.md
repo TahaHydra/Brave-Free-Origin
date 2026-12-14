@@ -21,7 +21,7 @@ BFO does not infer ownership merely because an existing value looks like somethi
 
 The [Linux app](bfo.py) runs locally. Preview, list and verify use no administrator rights. Applying a change runs the same file with system Python in isolated mode through sudo, unless already root. Inspect the script before granting permission and keep your copy in a directory you control. The change applies to all users. BFO writes only `/etc/brave/policies/managed/brave-free-origin.json` and its last two selections in `/etc/brave/policies/brave-free-origin.state`, creating parent directories and temporary files as needed. It checks ownership, permissions and current contents before replacing its file. Other policy files are read for conflicts.
 
-The [Linux launcher](install/bfo-linux.py) runs before the digest check, so you trust the server supplying it. It downloads the standalone app and its digest from GitHub. Downloading the file and reviewing it yourself avoids executing the launcher. See [Linux installation](docs/LINUX.md).
+The [Linux launcher](install/bfo-linux.py) runs before the digest check, so you trust the server supplying it. It checks the app against GitHub's release digest. While the latest release is Windows-only v2.0.3, the default command uses a specific preview commit and the SHA-256 recorded in the launcher. Downloading the file and reviewing it yourself avoids executing the launcher. See [Linux installation](docs/LINUX.md).
 
 ## The one-line installer: what you are trusting
 

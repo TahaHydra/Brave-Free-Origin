@@ -11,6 +11,9 @@ from urllib.request import Request, urlopen
 
 REPO = "TahaHydra/Brave-Free-Origin"
 ASSET = "bfo.py"
+# The last Windows-only release predates the standalone Linux asset.
+PREVIEW_COMMIT = "bd9139715e21c3a61957766b4d75a68aa031d8e8"
+PREVIEW_SHA256 = "600966a105a27db3c0c10413398f2f79de778fd00e9323f78db49e0668763540"
 TAG = r"v\d+\.\d+(?:\.\d+)?"
 
 
@@ -31,12 +34,18 @@ def download(version):
     if not re.fullmatch(TAG, tag) or (version and version != tag):
         raise ValueError("Unexpected release tag")
     asset = next((a for a in release["assets"] if a["name"] == ASSET), None)
-    if not asset:
+    if asset:
+        digest = asset.get("digest") or ""
+        if not re.fullmatch(r"sha256:[0-9a-f]{64}", digest):
+            raise ValueError("GitHub did not provide a SHA-256 digest")
+        url = f"https://github.com/{REPO}/releases/download/{tag}/{ASSET}"
+    elif not version and tag == "v2.0.3":
+        tag = "Linux preview " + PREVIEW_COMMIT[:7]
+        digest = "sha256:" + PREVIEW_SHA256
+        url = f"https://raw.githubusercontent.com/{REPO}/{PREVIEW_COMMIT}/{ASSET}"
+    else:
         raise ValueError(f"{tag} has no Linux build. Check the release page.")
-    digest = asset.get("digest") or ""
-    if not re.fullmatch(r"sha256:[0-9a-f]{64}", digest):
-        raise ValueError("GitHub did not provide a SHA-256 digest")
-    data = fetch(f"https://github.com/{REPO}/releases/download/{tag}/{ASSET}")
+    data = fetch(url)
     if not data or digest != "sha256:" + hashlib.sha256(data).hexdigest():
         raise ValueError("Linux download failed SHA-256 verification")
     print(f"Brave Free Origin {tag}   SHA-256 verified.", flush=True)

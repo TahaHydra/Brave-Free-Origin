@@ -4,7 +4,7 @@
 
 # Brave Free Origin
 
-**Choose which parts of Brave to turn off. Use the Windows app or the [Linux app](docs/LINUX.md) to manage Rewards, Wallet, Leo, News, telemetry and more.**
+**Keep the parts of Brave you use. Turn off Leo, News, telemetry and more on Windows or Linux.**
 
 [![Latest release](https://img.shields.io/github/v/release/TahaHydra/Brave-Free-Origin?label=release)](https://github.com/TahaHydra/Brave-Free-Origin/releases/latest)
 [![CI](https://github.com/TahaHydra/Brave-Free-Origin/actions/workflows/ci.yml/badge.svg)](https://github.com/TahaHydra/Brave-Free-Origin/actions/workflows/ci.yml)
@@ -15,17 +15,27 @@
 
 </div>
 
-## Install in one step
+## Quick start
 
-### Linux preview
+### Windows 10 and 11 · PowerShell
 
-[Brave Origin is free on Linux](https://brave.com/origin/linux/). If you want to keep regular Brave, you can turn off just Leo, keep Wallet, or adjust one of six presets. Run this in the extracted project folder with Python 3.8+ and a native Brave package.
-
-```sh
-python3 -I bfo.py
+```powershell
+irm https://xhydra.fr/bfo | iex
 ```
 
-With Python Tk installed, click a preset or tick individual rows, then **Review changes**. Applying policies affects **all users**. Without Tk, the app opens a keyboard menu. The six Linux presets leave session restore, sign-in, Sync, Wallet, VPN and Tor alone. See the [Linux guide](docs/LINUX.md) for all 42 settings, the CLI, backups, package support and launcher.
+Opens the Windows desktop app in one of seven languages. [Portable ZIP and Windows guide](#install-and-run) · [Inspect the launcher](https://github.com/TahaHydra/Brave-Free-Origin/blob/main/install/bfo.ps1)
+
+### Linux preview · Terminal
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/TahaHydra/Brave-Free-Origin/main/install/bfo-linux.py | python3 -I -
+```
+
+Use **Python 3.8+**, curl and a native Brave package. Run as your usual user. Install Python Tk for the desktop window, or use the keyboard menu or CLI. [Linux guide](docs/LINUX.md) · [Inspect the launcher](https://github.com/TahaHydra/Brave-Free-Origin/blob/main/install/bfo-linux.py)
+
+Both launchers verify the app’s SHA-256 before starting it. Only run a launcher you trust. Review changes before applying them to **all users**.
+
+[Brave Origin is free on Linux](https://brave.com/origin/linux/). BFO lets you keep regular Brave and turn off just the features you choose. Its six Linux presets leave session restore, sign-in, Sync, Wallet, VPN and Tor alone.
 
 <details>
 <summary>See the Linux desktop app</summary>
@@ -34,23 +44,13 @@ With Python Tk installed, click a preset or tick individual rows, then **Review 
 
 </details>
 
-### Windows
-
-The remaining setup instructions and preset counts describe the Windows version.
-
-Open **Windows PowerShell**, paste this line and press Enter:
-
-```powershell
-irm https://xhydra.fr/bfo | iex
-```
-
-That is all. It downloads the latest release, checks it against the SHA-256 that GitHub publishes for that file, asks Windows for permission, and deletes itself when you close the window. Nothing is installed. Prefer a ZIP? See [other ways to install](#install-and-run).
-
 ---
 
-Brave Free Origin is a small Windows debloater for the Brave browser. It sets **Brave's official group policies** (the mechanism companies use to manage browsers) from a window you can actually understand. Every row says in plain words what it does, what it risks, and whether it is applied yet. Nothing is written until you press **Apply**, and **Restore stock** puts everything back.
+## Windows desktop app
 
-It is a free, local take on the idea behind Brave's paid *Origin* edition, inspired by [MulesGaming/brave-debullshitinator](https://github.com/MulesGaming/brave-debullshitinator).
+The rest of this page covers Windows. The [Linux guide](docs/LINUX.md) covers its 42 settings, backups and supported packages.
+
+Brave Free Origin uses **Brave's official group policies**. Each row describes the change, its risk and its current status. Preview your selection before pressing **Apply**. **Restore stock** removes the policies BFO manages. Inspired by [MulesGaming/brave-debullshitinator](https://github.com/MulesGaming/brave-debullshitinator).
 
 ![Brave Free Origin](images/screenshot.png)
 

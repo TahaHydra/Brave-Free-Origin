@@ -6,7 +6,13 @@ Keep regular Brave and turn off only the features you choose. For example, you c
 
 ## Start the preview
 
-Use a [native Brave package](https://brave.com/linux/) and **Python 3.8 or newer**. Open a terminal in the folder containing [bfo.py](../bfo.py) and run as your usual user.
+Use a [native Brave package](https://brave.com/linux/) and **Python 3.8 or newer**. Run the [one-command launcher](#one-command-launcher) as your usual user in a Linux terminal with curl.
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/TahaHydra/Brave-Free-Origin/main/install/bfo-linux.py | python3 -I -
+```
+
+If you already have [bfo.py](../bfo.py), open a terminal in its folder and run it directly.
 
 ```sh
 python3 -I bfo.py
@@ -73,6 +79,12 @@ Supplying a preset replaces the BFO selection. Omit it to edit the current selec
 - If another managed file sets a selected key, untick that row or exclude it with `--remove`. BFO leaves the external file alone. It refuses to overwrite an unrecognized or manually changed BFO file. If you see that warning, compare both files with your administrator before retrying.
 - `verify` checks the file and conflicting keys on disk. Check `brave://policy` in your installed browser to confirm what it accepted.
 
+## Which Brave installations are affected?
+
+The window shows detected channels beside **All users**. Run `python3 -I bfo.py status` to see the same check in the terminal. It looks for common Stable, Beta and Nightly launchers in your PATH, standard binary directories and `/opt/brave.com`. It also flags common Snap and Flatpak installs during review. It does not open Brave or scan profiles. Custom launchers, portable builds and nonstandard package locations may be missed.
+
+Detection is a hint. **Every Brave installation that reads the system policy directory can be affected, even if it wasn't detected.** There is no per-channel or per-profile switch. Restart and check `brave://policy` in each browser you use.
+
 ## Compatibility
 
 Checked on Debian 12 with the official Brave 159.1.101.63 amd64 package. All 42 policies showed **OK** in Brave. In a separate test profile configured to reopen previous tabs, a saved tab, bookmark, persistent cookie and local draft survived each Linux preset and Restore. A local web app could still make requests. These checks do not cover every site, extension or login provider.
@@ -81,10 +93,6 @@ Other native packages that read the same directory should work. Browser versions
 
 ## One-command launcher
 
-**For the first release containing `bfo.py`**, once the website redirect is deployed, the shortcut will be
+The [launcher](https://github.com/TahaHydra/Brave-Free-Origin/blob/main/install/bfo-linux.py) runs before the app is verified. Read it first if you prefer. While the latest release is Windows-only v2.0.3, the default command downloads the [pinned Linux preview](https://github.com/TahaHydra/Brave-Free-Origin/blob/bd9139715e21c3a61957766b4d75a68aa031d8e8/bfo.py) and checks the SHA-256 stored in the launcher. When the latest release includes `bfo.py`, it checks GitHub's release asset digest instead. A mismatch stops the launch.
 
-```sh
-curl -fsSL https://xhydra.fr/bfo-linux | python3 -I -
-```
-
-Until then, run the local file above. The shortcut trusts the [launcher](../install/bfo-linux.py) served by the site. It checks the app against the release asset's GitHub SHA-256, starts it in a temporary directory, and cleans up on exit. To inspect the verified file without running it, use `BFO_NO_LAUNCH=1 python3 -I -` on the right of the pipe. Set `BFO_VERSION` on that same command to pin a release tag that includes Linux.
+The app runs from a temporary directory that is cleaned up on exit. For a verified copy to keep and inspect, replace `python3 -I -` after the pipe with `BFO_NO_LAUNCH=1 python3 -I -`. To request a particular release, use `BFO_VERSION` on that command with a tag that includes Linux. An explicit tag never selects the preview.

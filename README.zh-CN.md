@@ -4,37 +4,36 @@
 
 # Brave Free Origin
 
-**使用 Windows 图形界面或 [Linux 终端工具](docs/LINUX.md)，选择要关闭的 Brave 功能，包括 Rewards、Wallet、Leo AI、News 和遥测。**
+**使用 Windows 或 [Linux 版](docs/LINUX.md)，选择要关闭的 Brave 功能，包括 Rewards、Wallet、Leo AI、News 和遥测。**
 
 [![Latest release](https://img.shields.io/github/v/release/TahaHydra/Brave-Free-Origin?label=release)](https://github.com/TahaHydra/Brave-Free-Origin/releases/latest)
 [![CI](https://github.com/TahaHydra/Brave-Free-Origin/actions/workflows/ci.yml/badge.svg)](https://github.com/TahaHydra/Brave-Free-Origin/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Windows 10 / 11](https://img.shields.io/badge/Windows-10%20%2F%2011-0078d4)
-![7 languages](https://img.shields.io/badge/languages-7-brightgreen)
+![Linux preview](https://img.shields.io/badge/Linux-GUI%20%2B%20CLI-226654)
+![7 Windows languages](https://img.shields.io/badge/Windows%20languages-7-brightgreen)
 
 </div>
 
 ## 一步安装
 
-### Linux 预览版
-
-[Brave Origin 在 Linux 上免费](https://brave.com/origin/linux/)。如果想继续使用普通版 Brave，可以单独关闭 Leo，保留 Wallet，或调整预设。安装原生 Brave 软件包后，在解压后的项目目录中用 Python 3.8 或更高版本运行以下命令。
-
-```sh
-python3 -I bfo.py
-```
-
-在安装了 Python Tk 的桌面环境中会打开图形界面。点击 **Review changes** 预览，再点击 **Apply to Brave** 对所有用户应用更改。没有图形环境时，可用终端菜单，按空格键勾选、回车键预览、A 键应用。Linux 版界面和 [Linux 使用指南](docs/LINUX.md) 目前为英文。下文介绍 Windows 版。
-
-### Windows
-
-打开 **Windows PowerShell**，粘贴下面这一行并按回车：
+### Windows 10 和 11 · PowerShell
 
 ```powershell
 irm https://xhydra.fr/bfo | iex
 ```
 
-仅此而已。它会下载最新发行版，对照 GitHub 为该文件发布的 SHA-256 校验和进行核对，向 Windows 申请权限，并在你关闭窗口时自行删除。不会安装任何东西。想用 ZIP？见[其他安装方式](#安装与运行)。
+Windows 图形界面支持七种语言。也可以[下载便携 ZIP 包](#安装与运行)。
+
+### Linux 预览版 · 终端
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/TahaHydra/Brave-Free-Origin/main/install/bfo-linux.py | python3 -I -
+```
+
+需要原生 Brave 软件包、Python 3.8 或更高版本和 curl。请以普通用户身份运行。安装 Python Tk 后会打开图形界面，也可使用终端菜单或命令行。[Brave Origin 在 Linux 上免费](https://brave.com/origin/linux/)。如果想继续使用普通版 Brave，可用本工具单独关闭 Leo 等功能。Linux 版界面和 [Linux 使用指南](docs/LINUX.md) 目前为英文。
+
+两个启动脚本都会先校验应用的 SHA-256。请只运行信任的脚本。更改会影响所有用户，请先预览。下文介绍 Windows 版。
 
 ---
 
