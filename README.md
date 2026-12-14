@@ -17,18 +17,30 @@
 
 ## Quick start
 
-### Windows 10 and 11 · PowerShell
+### Windows 10 and 11
+
+Run this in **PowerShell**:
 
 ```powershell
 irm https://xhydra.fr/bfo | iex
 ```
 
-Opens the Windows desktop app in one of seven languages. [Portable ZIP and Windows guide](#install-and-run) · [Inspect the launcher](https://github.com/TahaHydra/Brave-Free-Origin/blob/main/install/bfo.ps1)
+**Or download** [`Brave-Free-Origin.zip`](https://github.com/TahaHydra/Brave-Free-Origin/releases/latest/download/Brave-Free-Origin.zip), right-click it and choose **Extract All**, then double-click **`Brave-Free-Origin.bat`** in the extracted folder and choose **Yes** on the Windows permission prompt.
 
-### Linux preview · Terminal
+Opens the Windows desktop app in one of seven languages. [Windows guide](#install-and-run) · [Inspect the launcher](https://github.com/TahaHydra/Brave-Free-Origin/blob/main/install/bfo.ps1)
+
+### Linux preview
+
+Run this in a **terminal**:
 
 ```sh
 curl -fsSL https://xhydra.fr/bfo-linux | python3 -I -
+```
+
+**Or download** [`bfo.py`](https://github.com/TahaHydra/Brave-Free-Origin/blob/bd9139715e21c3a61957766b4d75a68aa031d8e8/bfo.py) (use the **Download raw file** button), open a terminal in the folder where you saved it and run:
+
+```sh
+python3 -I bfo.py
 ```
 
 Use **Python 3.8+**, curl and a native Brave package. Run as your usual user. Install Python Tk for the desktop window, or use the keyboard menu or CLI. [Linux guide](docs/LINUX.md) · [Inspect the launcher](https://github.com/TahaHydra/Brave-Free-Origin/blob/main/install/bfo-linux.py)

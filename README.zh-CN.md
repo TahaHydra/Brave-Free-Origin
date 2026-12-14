@@ -17,18 +17,30 @@
 
 ## 一步安装
 
-### Windows 10 和 11 · PowerShell
+### Windows 10 和 11
+
+在 **PowerShell** 中运行：
 
 ```powershell
 irm https://xhydra.fr/bfo | iex
 ```
 
-Windows 图形界面支持七种语言。也可以[下载便携 ZIP 包](#安装与运行)。
+**或者下载** [`Brave-Free-Origin.zip`](https://github.com/TahaHydra/Brave-Free-Origin/releases/latest/download/Brave-Free-Origin.zip)，右键选择**全部解压缩**，然后在解压出的文件夹中双击 **`Brave-Free-Origin.bat`**，并在 Windows 权限提示中选择**是**。
 
-### Linux 预览版 · 终端
+Windows 图形界面支持七种语言。[Windows 安装说明](#安装与运行)
+
+### Linux 预览版
+
+在**终端**中运行：
 
 ```sh
 curl -fsSL https://xhydra.fr/bfo-linux | python3 -I -
+```
+
+**或者下载** [`bfo.py`](https://github.com/TahaHydra/Brave-Free-Origin/blob/bd9139715e21c3a61957766b4d75a68aa031d8e8/bfo.py)（点击 **Download raw file** 按钮），在保存它的文件夹中打开终端，然后运行：
+
+```sh
+python3 -I bfo.py
 ```
 
 需要原生 Brave 软件包、Python 3.8 或更高版本和 curl。请以普通用户身份运行。安装 Python Tk 后会打开图形界面，也可使用终端菜单或命令行。[Brave Origin 在 Linux 上免费](https://brave.com/origin/linux/)。如果想继续使用普通版 Brave，可用本工具单独关闭 Leo 等功能。Linux 版界面和 [Linux 使用指南](docs/LINUX.md) 目前为英文。
