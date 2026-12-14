@@ -37,6 +37,14 @@ Both launchers verify the app’s SHA-256 before starting it. Only run a launche
 
 [Brave Origin is free on Linux](https://brave.com/origin/linux/). BFO lets you keep regular Brave and turn off just the features you choose. Its six Linux presets leave session restore, sign-in, Sync, Wallet, VPN and Tor alone.
 
+## Screenshots
+
+### Windows
+
+![Brave Free Origin on Windows](images/screenshot.png)
+
+### Linux
+
 ![Linux app with the Recommended preset selected](images/linux.png)
 
 ---
@@ -46,8 +54,6 @@ Both launchers verify the app’s SHA-256 before starting it. Only run a launche
 The rest of this page covers Windows. The [Linux guide](docs/LINUX.md) covers its 42 settings, backups and supported packages.
 
 Brave Free Origin uses **Brave's official group policies**. Each row describes the change, its risk and its current status. Preview your selection before pressing **Apply**. **Restore stock** removes the policies BFO manages. Inspired by [MulesGaming/brave-debullshitinator](https://github.com/MulesGaming/brave-debullshitinator).
-
-![Brave Free Origin](images/screenshot.png)
 
 > **Checked against Brave 159.1.101.63 (Chromium 159) on 2026-12-10.** Brave adds, renames and retires policies over time, so on a newer Brave a few rows may differ (Brave ignores a policy it does not know, so nothing breaks). Everything the tool writes is reversible. [Details](#compatibility-and-versions).
 >

@@ -33,17 +33,25 @@ curl -fsSL https://xhydra.fr/bfo-linux | python3 -I -
 
 需要原生 Brave 软件包、Python 3.8 或更高版本和 curl。请以普通用户身份运行。安装 Python Tk 后会打开图形界面，也可使用终端菜单或命令行。[Brave Origin 在 Linux 上免费](https://brave.com/origin/linux/)。如果想继续使用普通版 Brave，可用本工具单独关闭 Leo 等功能。Linux 版界面和 [Linux 使用指南](docs/LINUX.md) 目前为英文。
 
+两个启动脚本都会先校验应用的 SHA-256。请只运行信任的脚本。更改会影响所有用户，请先预览。
+
+## 截图
+
+### Windows
+
+![Brave Free Origin Windows 版](images/screenshot.png)
+
+### Linux
+
 ![Linux 桌面应用，已选择“推荐”预设](images/linux.png)
 
-两个启动脚本都会先校验应用的 SHA-256。请只运行信任的脚本。更改会影响所有用户，请先预览。下文介绍 Windows 版。
-
 ---
+
+下文介绍 Windows 版。
 
 Brave Free Origin 是一款针对 Brave 浏览器的小型 Windows 瘦身工具。它让你在一个真正看得懂的窗口里设置 **Brave 官方的组策略**（企业用来管理浏览器的机制）。每一行都用大白话说明它的作用、风险，以及是否已经生效。在你点击**应用**之前不会写入任何内容，而**还原原厂设置**会把一切恢复原样。
 
 它是 Brave 付费 *Origin* 版本背后理念的免费本地版本，灵感来自 [MulesGaming/brave-debullshitinator](https://github.com/MulesGaming/brave-debullshitinator)。
-
-![Brave Free Origin](images/screenshot.png)
 
 > **已于 2026-12-10 对照 Brave 159.1.101.63（Chromium 159）核对**。Brave 会陆续新增、改名和淘汰策略，所以在更新的 Brave 上，个别设置可能有出入（Brave 会忽略它不认识的策略，因此不会出问题）。本工具写入的所有内容都可以撤销。[详情](#兼容性与版本)。
 >
