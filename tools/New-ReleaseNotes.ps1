@@ -58,6 +58,7 @@ $out = New-Object System.Collections.Generic.List[string]
 $out.Add('## Install')
 $out.Add('')
 $out.Add('- **One line** (Windows PowerShell): `irm https://xhydra.fr/bfo | iex`')
+$out.Add('- **Linux** (Python 3.8+). Download `bfo.py` below, check its SHA-256 against `SHA256SUMS.txt` and run `python3 -I bfo.py`. Install Python Tk for the desktop window.')
 $out.Add('- **Portable:** download `Brave-Free-Origin.zip` below, extract it and double-click `Brave-Free-Origin.bat`. Its SHA-256 is in `SHA256SUMS.txt`.')
 $out.Add('')
 $out.Add("## What is new in $Version")

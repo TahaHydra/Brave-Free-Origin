@@ -27,8 +27,10 @@ desktop.ini
 /tmp/
 /temp/
 /scratch/
+/Website-Handoff/
 *.log
 *.tmp
+__pycache__/
 
 # Assistant / agent tooling state - never part of a release.
 .claude/

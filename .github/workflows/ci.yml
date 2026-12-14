@@ -16,6 +16,23 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  linux:
+    name: Linux picker and CLI (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.8', '3.12', '3.14']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Check Linux catalog and run isolated tests
+        run: |
+          python tools/export_linux.py
+          git diff --exit-code -- bfo.py
+          python -m unittest discover -s tools -p 'test_linux*.py' -v
+
   # ---------------------------------------------------------------------------
   # Static checks: everything that can be verified without running the app.
   # ---------------------------------------------------------------------------
@@ -234,7 +251,7 @@ jobs:
   package:
     name: Build portable zip
     runs-on: windows-latest
-    needs: [validate, selftest, bootstrap]
+    needs: [validate, selftest, bootstrap, linux]
 
     steps:
       - name: Checkout
@@ -250,4 +267,5 @@ jobs:
           name: Brave-Free-Origin
           path: |
             Brave-Free-Origin.zip
+            bfo.py
             SHA256SUMS.txt

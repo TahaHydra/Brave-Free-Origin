@@ -1,5 +1,20 @@
 # The one-line installer
 
+## Linux rollout
+
+The Linux shortcut is separate from the Windows shortcut. The [Linux launcher](../install/bfo-linux.py) expects a release asset named `bfo.py` and its SHA-256 digest in the GitHub release API. The app itself makes no downloads. Before advertising the shortcut, merge the launcher, publish a release containing the asset, then deploy the website redirect from `/bfo-linux` to `https://raw.githubusercontent.com/TahaHydra/Brave-Free-Origin/main/install/bfo-linux.py`. Keep `/bfo` for PowerShell.
+
+Test from a Linux terminal, first in download-only mode, then normally.
+
+```sh
+curl -fsSL https://xhydra.fr/bfo-linux | BFO_NO_LAUNCH=1 python3 -I -
+curl -fsSL https://xhydra.fr/bfo-linux | python3 -I -
+```
+
+The launcher reconnects standard input to `/dev/tty` so the terminal picker can read keys after the pipe closes. The [Linux guide](LINUX.md) covers manual downloads and package support.
+
+## Windows
+
 `irm https://xhydra.fr/bfo | iex` runs [`install/bfo.ps1`](../install/bfo.ps1). This page explains what the script does, how it is tested, and what has to be true on the web server that serves it.
 
 ## What it does

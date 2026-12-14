@@ -14,6 +14,8 @@
 *.json  text eol=lf
 *.yml   text eol=lf
 *.yaml  text eol=lf
+*.py    text eol=lf
+Dockerfile text eol=lf
 *.reg   text eol=crlf
 
 # Binary - never normalize.

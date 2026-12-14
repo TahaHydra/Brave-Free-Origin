@@ -4,17 +4,39 @@
 
 # Brave Free Origin
 
-**Debloat Brave on Windows with a few checkboxes: turn off Rewards, Wallet, VPN, Leo AI, News, telemetry and more. Free, open source and fully reversible.**
+**Choose which parts of Brave to turn off. Use the Windows app or the [Linux app](docs/LINUX.md) to manage Rewards, Wallet, Leo, News, telemetry and more.**
 
 [![Latest release](https://img.shields.io/github/v/release/TahaHydra/Brave-Free-Origin?label=release)](https://github.com/TahaHydra/Brave-Free-Origin/releases/latest)
 [![CI](https://github.com/TahaHydra/Brave-Free-Origin/actions/workflows/ci.yml/badge.svg)](https://github.com/TahaHydra/Brave-Free-Origin/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Windows 10 / 11](https://img.shields.io/badge/Windows-10%20%2F%2011-0078d4)
-![7 languages](https://img.shields.io/badge/languages-7-brightgreen)
+![Linux preview](https://img.shields.io/badge/Linux-GUI%20%2B%20CLI-226654)
+![7 Windows languages](https://img.shields.io/badge/Windows%20languages-7-brightgreen)
 
 </div>
 
 ## Install in one step
+
+### Linux preview
+
+[Brave Origin is free on Linux](https://brave.com/origin/linux/). If you want to keep regular Brave, you can turn off just Leo, keep Wallet, or adjust one of six presets. Run this in the extracted project folder with Python 3.8+ and a native Brave package.
+
+```sh
+python3 -I bfo.py
+```
+
+With Python Tk installed, click a preset or tick individual rows, then **Review changes**. Applying policies affects **all users**. Without Tk, the app opens a keyboard menu. The six Linux presets leave session restore, sign-in, Sync, Wallet, VPN and Tor alone. See the [Linux guide](docs/LINUX.md) for all 42 settings, the CLI, backups, package support and launcher.
+
+<details>
+<summary>See the Linux desktop app</summary>
+
+![Linux app with the Recommended preset selected](images/linux.png)
+
+</details>
+
+### Windows
+
+The remaining setup instructions and preset counts describe the Windows version.
 
 Open **Windows PowerShell**, paste this line and press Enter:
 
@@ -213,7 +235,7 @@ Brave Shields is already a native ad and tracker blocker with the same filter-li
 <details>
 <summary><strong>Does it work on macOS or Linux?</strong></summary>
 
-This tool is Windows-only. A separate, unofficial companion project applies the same kind of policies on macOS: [Johnny-Kao/brave-free-origin-macos](https://github.com/Johnny-Kao/brave-free-origin-macos). It is independently maintained.
+Linux has a [desktop app, terminal menu and CLI](docs/LINUX.md). A separate, independently maintained project applies similar policies on macOS, [Johnny-Kao/brave-free-origin-macos](https://github.com/Johnny-Kao/brave-free-origin-macos).
 </details>
 
 <details>

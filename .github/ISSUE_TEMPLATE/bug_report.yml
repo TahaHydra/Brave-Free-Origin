@@ -39,9 +39,9 @@ body:
   - type: input
     id: windows
     attributes:
-      label: Windows version
-      description: "Windows key, type `winver`."
-      placeholder: "Windows 11 24H2 (build 26100)"
+      label: Operating system and package
+      description: "On Windows, run winver. On Linux, include the distribution, Python version and Brave package type."
+      placeholder: "Windows 11 24H2 or Debian 12, Python 3.11, Brave .deb"
     validations:
       required: false
   - type: dropdown
@@ -52,6 +52,7 @@ body:
         - One-line command (irm ... | iex)
         - Portable ZIP (Brave-Free-Origin.bat)
         - Running Brave-Free-Origin.ps1 directly
+        - Linux picker or CLI
         - Something else
     validations:
       required: true

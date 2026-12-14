@@ -81,10 +81,10 @@ jobs:
           $tag = '${{ steps.version.outputs.tag }}'
           gh release view $tag *> $null
           if ($LASTEXITCODE -eq 0) {
-            gh release upload $tag Brave-Free-Origin.zip SHA256SUMS.txt --clobber
+            gh release upload $tag Brave-Free-Origin.zip bfo.py SHA256SUMS.txt --clobber
             gh release edit $tag --notes-file release-notes.md
           } else {
-            gh release create $tag Brave-Free-Origin.zip SHA256SUMS.txt --title "Brave Free Origin $tag" --notes-file release-notes.md --verify-tag --latest
+            gh release create $tag Brave-Free-Origin.zip bfo.py SHA256SUMS.txt --title "Brave Free Origin $tag" --notes-file release-notes.md --verify-tag --latest
           }
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 

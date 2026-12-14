@@ -37,6 +37,7 @@ $OutFile = [System.IO.Path]::GetFullPath($OutFile)
 $files = @(
     'Brave-Free-Origin.bat'
     'Brave-Free-Origin.ps1'
+    'bfo.py'
     'README.md'
     'README.zh-CN.md'
     'TRANSLATING.md'
@@ -62,9 +63,9 @@ foreach ($d in $folders) {
 
 # ---- what must be inside ----------------------------------------------------------------------------
 $required = @(
-    'Brave-Free-Origin.bat', 'Brave-Free-Origin.ps1', 'README.md', 'CHANGELOG.md', 'LICENSE',
+    'Brave-Free-Origin.bat', 'Brave-Free-Origin.ps1', 'bfo.py', 'docs/LINUX.md', 'README.md', 'CHANGELOG.md', 'LICENSE',
     'locales/en-US.json', 'locales/fr-FR.json', 'locales/es-ES.json', 'locales/hi-IN.json',
-    'locales/ar.json', 'locales/zh-CN.json', 'locales/zh-TW.json', 'docs/POLICIES.md', 'images/screenshot.png'
+    'locales/ar.json', 'locales/zh-CN.json', 'locales/zh-TW.json', 'docs/POLICIES.md', 'images/screenshot.png', 'images/linux.png'
 )
 foreach ($need in $required) {
     if (-not ($entries | Where-Object { $_.Name -eq $need })) { throw "$need is missing from the package." }
@@ -98,7 +99,9 @@ if ($names | Where-Object { $_ -match '\\' }) { throw 'The zip contains backslas
 
 $hash = (Get-FileHash -LiteralPath $OutFile -Algorithm SHA256).Hash.ToLowerInvariant()
 $sums = Join-Path (Split-Path -Parent $OutFile) 'SHA256SUMS.txt'
-[System.IO.File]::WriteAllText($sums, ("{0} *{1}`n" -f $hash, (Split-Path -Leaf $OutFile)), (New-Object System.Text.UTF8Encoding($false)))
+$linuxHash = (Get-FileHash -LiteralPath (Join-Path $repoRoot 'bfo.py') -Algorithm SHA256).Hash.ToLowerInvariant()
+$checksums = "{0} *{1}`n{2} *bfo.py`n" -f $hash, (Split-Path -Leaf $OutFile), $linuxHash
+[System.IO.File]::WriteAllText($sums, $checksums, (New-Object System.Text.UTF8Encoding($false)))
 
 Write-Host ("Built {0}: {1} files, {2:N0} KB" -f $OutFile, $names.Count, ((Get-Item -LiteralPath $OutFile).Length / 1KB))
 Write-Host "SHA-256 $hash"

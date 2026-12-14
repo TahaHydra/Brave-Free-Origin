@@ -17,6 +17,12 @@ Only the **latest release** receives fixes. The app tells you when your Brave is
 
 BFO does not infer ownership merely because an existing value looks like something it could write. From 2.x onward, a policy is treated as BFO-owned only when the per-user ledger records that exact value (plus a small set of legacy cleanup-only names). Existing unrecorded values are treated as set elsewhere. They stay untouched unless the user explicitly changes that row or override, and Apply asks before replacing or removing them. Policies that can delete site data or saved browser customization also trigger a separate warning before they are added or changed. It never modifies Brave's program files, never patches binaries, installs no service, adds no scheduled task or startup entry of its own, and the app itself makes no network requests. Translations are inert JSON: they can replace UI text and nothing else (no registry path, policy name, domain or URL can come from a locale file).
 
+## Linux preview
+
+The [Linux app](bfo.py) runs locally. Preview, list and verify use no administrator rights. Applying a change runs the same file with system Python in isolated mode through sudo, unless already root. Inspect the script before granting permission and keep your copy in a directory you control. The change applies to all users. BFO writes only `/etc/brave/policies/managed/brave-free-origin.json` and its last two selections in `/etc/brave/policies/brave-free-origin.state`, creating parent directories and temporary files as needed. It checks ownership, permissions and current contents before replacing its file. Other policy files are read for conflicts.
+
+The [Linux launcher](install/bfo-linux.py) runs before the digest check, so you trust the server supplying it. It downloads the standalone app and its digest from GitHub. Downloading the file and reviewing it yourself avoids executing the launcher. See [Linux installation](docs/LINUX.md).
+
 ## The one-line installer: what you are trusting
 
 `irm https://xhydra.fr/bfo | iex` runs a script from a web server, which is a trust decision you should make knowingly:

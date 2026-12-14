@@ -4,7 +4,7 @@
 
 # Brave Free Origin
 
-**在 Windows 上只需勾选几个复选框，就能为 Brave 瘦身：关闭 Rewards、Wallet、VPN、Leo AI、News、遥测等功能。免费、开源，且完全可撤销。**
+**使用 Windows 图形界面或 [Linux 终端工具](docs/LINUX.md)，选择要关闭的 Brave 功能，包括 Rewards、Wallet、Leo AI、News 和遥测。**
 
 [![Latest release](https://img.shields.io/github/v/release/TahaHydra/Brave-Free-Origin?label=release)](https://github.com/TahaHydra/Brave-Free-Origin/releases/latest)
 [![CI](https://github.com/TahaHydra/Brave-Free-Origin/actions/workflows/ci.yml/badge.svg)](https://github.com/TahaHydra/Brave-Free-Origin/actions/workflows/ci.yml)
@@ -15,6 +15,18 @@
 </div>
 
 ## 一步安装
+
+### Linux 预览版
+
+[Brave Origin 在 Linux 上免费](https://brave.com/origin/linux/)。如果想继续使用普通版 Brave，可以单独关闭 Leo，保留 Wallet，或调整预设。安装原生 Brave 软件包后，在解压后的项目目录中用 Python 3.8 或更高版本运行以下命令。
+
+```sh
+python3 -I bfo.py
+```
+
+在安装了 Python Tk 的桌面环境中会打开图形界面。点击 **Review changes** 预览，再点击 **Apply to Brave** 对所有用户应用更改。没有图形环境时，可用终端菜单，按空格键勾选、回车键预览、A 键应用。Linux 版界面和 [Linux 使用指南](docs/LINUX.md) 目前为英文。下文介绍 Windows 版。
+
+### Windows
 
 打开 **Windows PowerShell**，粘贴下面这一行并按回车：
 
@@ -213,7 +225,7 @@ Brave Shields 本身就是内置于浏览器引擎中的原生广告和跟踪器
 <details>
 <summary><strong>它能在 macOS 或 Linux 上使用吗？</strong></summary>
 
-本工具仅支持 Windows。另有一个独立的非官方配套项目，可在 macOS 上应用同类策略：[Johnny-Kao/brave-free-origin-macos](https://github.com/Johnny-Kao/brave-free-origin-macos)。该项目由他人独立维护。
+Linux 用户可以使用[终端界面和命令行工具](docs/LINUX.md)。macOS 用户可以参考独立维护的非官方项目 [Johnny-Kao/brave-free-origin-macos](https://github.com/Johnny-Kao/brave-free-origin-macos)。
 </details>
 
 <details>

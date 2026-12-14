@@ -17,6 +17,8 @@ Thanks for helping. This is a small project, so the process is small too.
 ```
 Brave-Free-Origin.ps1     the whole app: one file, pure ASCII, Windows PowerShell 5.1
 Brave-Free-Origin.bat     double-click launcher (portable ZIP)
+bfo.py                    standalone Linux desktop app, terminal menu and CLI
+install/bfo-linux.py      Linux download and verification script
 install/bfo.ps1           the one-line installer served at https://xhydra.fr/bfo
 locales/                  UI translations (JSON, UTF-8 without BOM); en-US.json is generated
 docs/POLICIES.md          plain-language reference of every setting (generated)
@@ -51,6 +53,27 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\Brave-Free-Origin.ps1 -Lan
 .\tools\Test-Bootstrap.ps1
 ```
 
+### Linux checks
+
+The Linux desktop app, terminal menu and CLI use the same policy values and file writer. Edit the Windows source catalog and `tools/export_linux.py` for platform differences. The generator also copies the Windows app's embedded winged lion. Check numeric vs boolean JSON types against a real Linux Brave before adding a row. From the project root on Linux, run
+
+```sh
+python3 tools/export_linux.py
+python3 -m unittest discover -s tools -p 'test_linux*.py' -v
+```
+
+For manual review on Windows with Python 3 (including Tk and the py launcher) and Docker Desktop in Linux container mode, double-click [tools/Preview-Linux.bat](tools/Preview-Linux.bat). It builds a test image from Debian and Brave's signed repository. The same Tk interface runs on Windows. Apply and Verify run in a disposable, offline Linux container. Close the window to discard the test policies. The image stays cached.
+
+To repeat the browser integration checks inside Docker, use the following commands in a Linux shell at the repository root.
+
+```sh
+docker build --target gui-test -t bfo-gui-test:local tools/linux
+docker run --init --rm --cpus=1 --memory=1g --network none --hostname localhost \
+  --mount "type=bind,source=$PWD/bfo.py,target=/work/bfo.py,readonly" bfo-gui-test:local
+```
+
+This test uses Xvfb, a fresh profile and the actual `brave://policy` table. It exercises the GUI, cancel, individual changes, presets, undo and restore. Run it only in the isolated container. Keep its browser test flags out of normal desktop sessions.
+
 ## Changing the catalog (adding or editing a setting)
 
 1. Confirm the policy exists in the Brave you target: run `tools\Export-BravePolicyNames.ps1 -Check` (compares the catalog with your installed Brave's policy table), open `brave://policy`, tick *Show policies with no value set*, or read the definitions in [brave-core](https://github.com/brave/brave-core/tree/master/components/policy/resources/templates/policy_definitions/BraveSoftware) and Chromium's `policy_definitions`. Check the meaning of every allowed value; Brave's naming is inconsistent (`*Disabled` is switched off by `1`, `*Enabled` by `0`).
@@ -77,3 +100,4 @@ Small, focused PRs are easiest. The checklist in the PR template is short. CI (`
 1. Bump `$script:AppVersion`, update `CHANGELOG.md` (the release notes are taken from its `## [x.y]` section), regenerate the generated files, run the tests.
 2. Tag and push: `git tag v2.0 && git push origin v2.0`. The **Release** workflow first runs the whole CI workflow, then checks the tag against the app version, builds `Brave-Free-Origin.zip` and `SHA256SUMS.txt` with `tools\Build-Package.ps1`, and publishes the release. The asset name must stay `Brave-Free-Origin.zip`: the one-line installer downloads exactly that file and verifies it against the checksum GitHub records.
 3. The installer script is served from `install/bfo.ps1`; see [docs/BOOTSTRAP.md](docs/BOOTSTRAP.md) for hosting notes.
+4. The release also includes `bfo.py` as a separate asset. Check both entries in `SHA256SUMS.txt`. Publish the Linux launcher link only after the standalone asset and its digest are available.
