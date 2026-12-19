@@ -334,4 +334,4 @@ Memory use of Brave (7 processes) in Task Manager, before and after a performanc
   Made by <a href="https://xhydra.fr">Xhydra</a>. Licensed under the <a href="LICENSE">MIT License</a>.
 </p>
 
-[简体中文](README.zh-CN.md)
+[Русский](README.ru-RU.md) · [简体中文](README.zh-CN.md)
