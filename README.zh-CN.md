@@ -332,4 +332,4 @@ Linux 用户可以使用[终端界面和命令行工具](docs/LINUX.md)。macOS 
   由 <a href="https://xhydra.fr">Xhydra</a> 制作。采用 <a href="LICENSE">MIT 许可证</a>授权。
 </p>
 
-[English](README.md)
+[English](README.md) · [Русский](README.ru-RU.md)
