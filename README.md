@@ -11,7 +11,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Windows 10 / 11](https://img.shields.io/badge/Windows-10%20%2F%2011-0078d4)
 ![Linux preview](https://img.shields.io/badge/Linux-GUI%20%2B%20CLI-226654)
-![7 Windows languages](https://img.shields.io/badge/Windows%20languages-7-brightgreen)
+![8 Windows languages](https://img.shields.io/badge/Windows%20languages-8-brightgreen)
 
 </div>
 
@@ -27,7 +27,7 @@ irm https://xhydra.fr/bfo | iex
 
 **Or download** [`Brave-Free-Origin.zip`](https://github.com/TahaHydra/Brave-Free-Origin/releases/latest/download/Brave-Free-Origin.zip), right-click it and choose **Extract All**, then double-click **`Brave-Free-Origin.bat`** in the extracted folder and choose **Yes** on the Windows permission prompt.
 
-Opens the Windows desktop app in one of seven languages. [Windows guide](#install-and-run) · [Inspect the launcher](https://github.com/TahaHydra/Brave-Free-Origin/blob/main/install/bfo.ps1)
+Opens the Windows desktop app in one of eight languages. [Windows guide](#install-and-run) · [Inspect the launcher](https://github.com/TahaHydra/Brave-Free-Origin/blob/main/install/bfo.ps1)
 
 ### Linux preview
 
@@ -170,7 +170,7 @@ Presets only tick boxes. They never touch the updater switches or your search en
 
 ## Languages
 
-English, Français, Español, हिन्दी, العربية (right-to-left), 简体中文 and 繁體中文.
+English, Français, Español, हिन्दी, العربية (right-to-left), 简体中文, 繁體中文 and Русский.
 
 The app starts in your Windows display language when it has a translation and in **English** otherwise. Change it any time from the **Language** box in the header, no restart needed. Diagnostic text (logs, Preview and Verify reports) stays in English on purpose so bug reports are readable.
 

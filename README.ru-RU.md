@@ -11,7 +11,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Windows 10 / 11](https://img.shields.io/badge/Windows-10%20%2F%2011-0078d4)
 ![Linux preview](https://img.shields.io/badge/Linux-GUI%20%2B%20CLI-226654)
-![7 Windows languages](https://img.shields.io/badge/Windows%20languages-7-brightgreen)
+![8 Windows languages](https://img.shields.io/badge/Windows%20languages-8-brightgreen)
 
 </div>
 
@@ -27,7 +27,7 @@ irm https://xhydra.fr/bfo | iex
 
 **Или скачайте** [`Brave-Free-Origin.zip`](https://github.com/TahaHydra/Brave-Free-Origin/releases/latest/download/Brave-Free-Origin.zip), щёлкните его правой кнопкой мыши и выберите **Извлечь всё...**, затем дважды щёлкните **`Brave-Free-Origin.bat`** в распакованной папке и выберите **Да** в запросе Windows на разрешение.
 
-Открывает настольное приложение Windows на одном из семи языков. [Руководство по Windows](#установка-и-запуск) · [Осмотреть загрузчик](https://github.com/TahaHydra/Brave-Free-Origin/blob/main/install/bfo.ps1)
+Открывает настольное приложение Windows на одном из восьми языков. [Руководство по Windows](#установка-и-запуск) · [Осмотреть загрузчик](https://github.com/TahaHydra/Brave-Free-Origin/blob/main/install/bfo.ps1)
 
 ### Предварительная версия для Linux
 

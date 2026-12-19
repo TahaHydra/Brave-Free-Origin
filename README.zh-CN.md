@@ -11,7 +11,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Windows 10 / 11](https://img.shields.io/badge/Windows-10%20%2F%2011-0078d4)
 ![Linux preview](https://img.shields.io/badge/Linux-GUI%20%2B%20CLI-226654)
-![7 Windows languages](https://img.shields.io/badge/Windows%20languages-7-brightgreen)
+![8 Windows languages](https://img.shields.io/badge/Windows%20languages-8-brightgreen)
 
 </div>
 
@@ -27,7 +27,7 @@ irm https://xhydra.fr/bfo | iex
 
 **或者下载** [`Brave-Free-Origin.zip`](https://github.com/TahaHydra/Brave-Free-Origin/releases/latest/download/Brave-Free-Origin.zip)，右键选择**全部解压缩**，然后在解压出的文件夹中双击 **`Brave-Free-Origin.bat`**，并在 Windows 权限提示中选择**是**。
 
-Windows 图形界面支持七种语言。[Windows 安装说明](#安装与运行)
+Windows 图形界面支持八种语言。[Windows 安装说明](#安装与运行)
 
 ### Linux 预览版
 
@@ -168,7 +168,7 @@ $env:BFO_NO_LAUNCH = '1'; irm https://xhydra.fr/bfo | iex
 
 ## 语言
 
-English、Français、Español、हिन्दी、العربية（从右向左书写）、简体中文和繁體中文。
+English、Français、Español、हिन्दी、العربية（从右向左书写）、简体中文、繁體中文和 Русский。
 
 当应用提供你的 Windows 显示语言的翻译时，会以该语言启动，否则使用 **English**。你可以随时通过窗口顶部的**语言**下拉框切换，无需重启。诊断文本（日志、预览和校验报告）特意保持英文，以便问题报告易于阅读。
 

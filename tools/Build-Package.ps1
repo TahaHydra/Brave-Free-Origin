@@ -40,6 +40,7 @@ $files = @(
     'bfo.py'
     'README.md'
     'README.zh-CN.md'
+    'README.ru-RU.md'
     'TRANSLATING.md'
     'CHANGELOG.md'
     'LICENSE'
@@ -65,7 +66,7 @@ foreach ($d in $folders) {
 $required = @(
     'Brave-Free-Origin.bat', 'Brave-Free-Origin.ps1', 'bfo.py', 'docs/LINUX.md', 'README.md', 'CHANGELOG.md', 'LICENSE',
     'locales/en-US.json', 'locales/fr-FR.json', 'locales/es-ES.json', 'locales/hi-IN.json',
-    'locales/ar.json', 'locales/zh-CN.json', 'locales/zh-TW.json', 'docs/POLICIES.md', 'images/screenshot.png', 'images/linux.png'
+    'locales/ar.json', 'locales/zh-CN.json', 'locales/zh-TW.json', 'locales/ru-RU.json', 'docs/POLICIES.md', 'images/screenshot.png', 'images/linux.png'
 )
 foreach ($need in $required) {
     if (-not ($entries | Where-Object { $_.Name -eq $need })) { throw "$need is missing from the package." }

@@ -8,6 +8,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); ver
 
 ### Added
 - Linux desktop app, terminal menu and CLI for regular Brave. Choose from 42 policies, review changes, undo the last change or remove BFO policies. Six presets preserve startup, Sync and sign-in preferences. Includes a standalone Python release asset and a launcher that checks GitHub's SHA-256. See the [Linux guide](docs/LINUX.md).
+- Russian (Русский) translation of the Windows app and a Russian README, contributed by @smi-falcon ([#27](https://github.com/TahaHydra/Brave-Free-Origin/pull/27)). Machine-assisted and marked unreviewed until a native speaker signs it off.
 
 ## [2.0.3] - 2026-12-10
 

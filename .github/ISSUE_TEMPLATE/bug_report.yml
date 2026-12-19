@@ -68,6 +68,7 @@ body:
         - العربية
         - 简体中文
         - 繁體中文
+        - Русский
         - Other
     validations:
       required: false

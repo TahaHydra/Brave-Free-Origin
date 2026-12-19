@@ -25,6 +25,7 @@ Partial translations are fine and ship happily: anything you leave out falls bac
 | `ar.json` | العربية (right-to-left) | Machine-assisted, unreviewed |
 | `zh-CN.json` | 简体中文 | Requested in [#4](https://github.com/TahaHydra/Brave-Free-Origin/issues/4); strings new in 2.0 machine-assisted |
 | `zh-TW.json` | 繁體中文 | Contributed by @tsai97216; strings new in 2.0 machine-assisted |
+| `ru-RU.json` | Русский | Contributed by @smi-falcon ([#27](https://github.com/TahaHydra/Brave-Free-Origin/pull/27)); machine-assisted, unreviewed |
 
 **The most useful contribution is a native speaker reading a file top to bottom** and fixing whatever sounds wrong. Once a second speaker has read it, set `"reviewed": true`, add yourself to `translators`, and the app stops showing the *community translation, unreviewed* note.
 
